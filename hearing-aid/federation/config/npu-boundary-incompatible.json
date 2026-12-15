@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "HA-BIND-NPU-REFINE",
+      "kind": "refines_component",
+      "subsystem_model_id": "subsys:neural_npu",
+      "system_element_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "subsystem_element_id": "ha-npu-core",
+      "description": "NeuralNPUSubsystem refines Capella Neural Accelerator (NPU) physical node."
+    },
+    {
+      "id": "HA-BIND-NPU-IN-BROKEN",
+      "kind": "interface_flow",
+      "subsystem_model_id": "subsys:neural_npu",
+      "system_element_id": "ac00f6bb-1f54-4f8b-8b33-8b50c555d628",
+      "subsystem_element_id": "ha-npu-port-in",
+      "expected_item_type": "LegacyPcmStream",
+      "expected_direction": "in",
+      "system_endpoint_kind": "port",
+      "description": "Intentional negative control: declares LegacyPcmStream while Capella and SysML carry AudioFrame (triggers FED-002)."
+    }
+  ]
+}

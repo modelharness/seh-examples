@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "description": "Versioned cross-boundary budget mapping from SysML v2 Audio DSP and Neural NPU subsystems into Capella PA co-design functions.",
+  "mappings": [
+    {
+      "id": "HA-MAP-NPU-LATENCY",
+      "system_element_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "metric": "wcet_ms",
+      "target_unit": "ms",
+      "mode": "DNN",
+      "scope": "active",
+      "aggregation": "replace_sequential_sum",
+      "contributions": [
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-features",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-net",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-post",
+          "field": "execution_time"
+        }
+      ]
+    },
+    {
+      "id": "HA-MAP-NPU-COMPUTE",
+      "system_element_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "metric": "compute_mmac_s",
+      "target_unit": "MMAC/s",
+      "mode": "DNN",
+      "scope": "active",
+      "aggregation": "replace_sum",
+      "contributions": [
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-net",
+          "field": "compute_load"
+        }
+      ]
+    },
+    {
+      "id": "HA-MAP-NPU-SRAM",
+      "system_element_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "metric": "ram_kib",
+      "target_unit": "KiB",
+      "mode": "DNN",
+      "scope": "resident_plus_active",
+      "aggregation": "replace_sum",
+      "contributions": [
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-net",
+          "field": "resident_weights_sram",
+          "scope": "resident"
+        },
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-net",
+          "field": "active_scratch_sram",
+          "scope": "active_scratch"
+        }
+      ]
+    },
+    {
+      "id": "HA-MAP-DSP-MVDR-LATENCY",
+      "system_element_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "metric": "wcet_ms",
+      "target_unit": "ms",
+      "mode": "MVDR",
+      "scope": "active",
+      "aggregation": "replace_sequential_sum",
+      "contributions": [
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-cov",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-mvdr",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-filter",
+          "field": "execution_time"
+        }
+      ]
+    }
+  ]
+}

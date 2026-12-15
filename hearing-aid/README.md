@@ -85,3 +85,14 @@ seh compare-alternatives --project-root hearing-aid --records needs/hearing-aid.
 #    8/13 recorded criteria, Explorer with reference -> cr001-alt-c diff, ICD, and ReqIF 1.2)
 python hearing-aid/scripts/run_demo.py
 ```
+
+---
+
+## 6. Opt-In Federated Capella + SysML v2 Subsystems (`docs/11-federated-subsystems.md`)
+
+Mount the versioned SysML v2 Audio DSP and Neural NPU subsystems into a fresh isolated copy (keeping the Capella reference model untouched) to reproduce the 6-case latency fault-injection, `FED-002` boundary-contract quarantine, variant impact, and recovery loop:
+
+```powershell
+python hearing-aid/federation/scripts/run_federated_demo.py --output tmp-federated-demo
+```
+

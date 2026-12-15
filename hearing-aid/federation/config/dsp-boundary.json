@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "HA-BIND-DSP-REFINE",
+      "kind": "refines_component",
+      "subsystem_model_id": "subsys:audio_dsp",
+      "system_element_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "subsystem_element_id": "ha-dsp-core",
+      "description": "AudioDSPSubsystem refines Capella Audio DSP physical node."
+    },
+    {
+      "id": "HA-BIND-DSP-IN",
+      "kind": "interface_flow",
+      "subsystem_model_id": "subsys:audio_dsp",
+      "system_element_id": "d93b2ca6-d3de-4762-b313-6ac32f7dfe0c",
+      "subsystem_element_id": "ha-dsp-port-in",
+      "expected_item_type": "AudioFrame",
+      "expected_direction": "in",
+      "system_endpoint_kind": "port",
+      "description": "Aligned audio FunctionInputPort on Route audio blocks bound to SysML alignedAudioIn port."
+    },
+    {
+      "id": "HA-BIND-DSP-OUT",
+      "kind": "interface_flow",
+      "subsystem_model_id": "subsys:audio_dsp",
+      "system_element_id": "e4f9f8ee-37a4-4a01-b264-0e7c1f34649a",
+      "subsystem_element_id": "ha-dsp-port-out",
+      "expected_item_type": "CompensatedAudio",
+      "expected_direction": "out",
+      "system_endpoint_kind": "port",
+      "description": "Compensated audio FunctionOutputPort on Run multiband compression bound to SysML compensatedAudioOut port."
+    },
+    {
+      "id": "HA-BIND-DSP-REQ-TIME",
+      "kind": "requirement_flowdown",
+      "subsystem_model_id": "subsys:audio_dsp",
+      "system_element_id": "REQ-TIME-01",
+      "subsystem_element_id": "ha-dsp-req-time",
+      "system_endpoint_kind": "evidence_requirement",
+      "description": "Flow down system timing requirement REQ-TIME-01 to DSP MVDR latency budget."
+    }
+  ]
+}

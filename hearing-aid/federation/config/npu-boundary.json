@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "HA-BIND-NPU-REFINE",
+      "kind": "refines_component",
+      "subsystem_model_id": "subsys:neural_npu",
+      "system_element_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "subsystem_element_id": "ha-npu-core",
+      "description": "NeuralNPUSubsystem refines Capella Neural Accelerator (NPU) physical node."
+    },
+    {
+      "id": "HA-BIND-NPU-IN",
+      "kind": "interface_flow",
+      "subsystem_model_id": "subsys:neural_npu",
+      "system_element_id": "ac00f6bb-1f54-4f8b-8b33-8b50c555d628",
+      "subsystem_element_id": "ha-npu-port-in",
+      "expected_item_type": "AudioFrame",
+      "expected_direction": "in",
+      "system_endpoint_kind": "port",
+      "description": "Frame and context DNN FunctionInputPort on Estimate neural speech mask bound to SysML dnnFrameIn."
+    },
+    {
+      "id": "HA-BIND-NPU-OUT",
+      "kind": "interface_flow",
+      "subsystem_model_id": "subsys:neural_npu",
+      "system_element_id": "28ac16de-03df-4162-8bb0-3dd743b6b1be",
+      "subsystem_element_id": "ha-npu-port-out",
+      "expected_item_type": "EnhancedCandidate",
+      "expected_direction": "out",
+      "system_endpoint_kind": "port",
+      "description": "Candidate and status DNN FunctionOutputPort on Estimate neural speech mask bound to SysML dnnCandidateOut."
+    },
+    {
+      "id": "HA-BIND-NPU-REQ-TIME",
+      "kind": "requirement_flowdown",
+      "subsystem_model_id": "subsys:neural_npu",
+      "system_element_id": "REQ-TIME-01",
+      "subsystem_element_id": "ha-npu-req-time",
+      "system_endpoint_kind": "evidence_requirement",
+      "description": "Flow down system timing requirement REQ-TIME-01 to NPU inference latency requirement."
+    },
+    {
+      "id": "HA-BIND-NPU-REQ-RES",
+      "kind": "requirement_flowdown",
+      "subsystem_model_id": "subsys:neural_npu",
+      "system_element_id": "REQ-RES-01",
+      "subsystem_element_id": "ha-npu-req-res",
+      "system_endpoint_kind": "evidence_requirement",
+      "description": "Flow down system resource requirement REQ-RES-01 to NPU memory and compute requirement."
+    }
+  ]
+}
