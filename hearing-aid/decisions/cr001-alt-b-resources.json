@@ -1,0 +1,240 @@
+{
+  "basis": "CR-001 Alt B costed study: adds software DSP feedback filter (+28 MMAC/s, +64 KiB, +0.6 mW, +2.5 ms WCET) on Audio DSP.",
+  "default_reserve_pct": 15,
+  "exchange_item_rates_kbps": {
+    "2baab210-096f-5be3-b094-eabfed6f7de6": 16.0,
+    "575d4c0a-4d41-5ebf-ba8d-cf20799a4a91": 512.0,
+    "5aef5b24-84be-52c4-9ef2-3d8228f0f679": 4.0,
+    "843aee1e-f1a3-5f8d-ba23-48c2af862096": 0.0,
+    "acbd2d46-29a4-5d79-ad8b-dc893b83448e": 512.0,
+    "b56c1ab8-3584-5d50-b1c5-5cd7ba7a45ab": 512.0,
+    "decf316f-62f4-51ac-9088-629e5e73de0d": 512.0
+  },
+  "function_demands": {
+    "00e8bb7d-574b-5d28-a503-237be459e699": {
+      "demand": {
+        "compute_mmac_s": 4.0,
+        "power_mw": 0.2,
+        "ram_kib": 24.0
+      },
+      "name": "Validate frame or fallback",
+      "wcet_ms": 0.3
+    },
+    "43d8db13-c5a0-5f1f-99ac-81c25cc2dd4a": {
+      "demand": {
+        "compute_mmac_s": 2.0,
+        "power_mw": 0.1,
+        "ram_kib": 16.0
+      },
+      "name": "Check provider manifest",
+      "wcet_ms": 0.2
+    },
+    "4d5574bf-7359-5cbc-b09c-68db09c90e79": {
+      "demand": {
+        "compute_mmac_s": 44.0,
+        "power_mw": 1.1,
+        "ram_kib": 128.0
+      },
+      "name": "Beamform with MVDR",
+      "wcet_ms": 1.8
+    },
+    "51c8b4e6-8fa8-55df-a659-a4a4672df3aa": {
+      "demand": {
+        "compute_mmac_s": 4.0,
+        "power_mw": 0.25,
+        "ram_kib": 16.0
+      },
+      "name": "Limit receiver drive",
+      "wcet_ms": 0.2
+    },
+    "52ed2901-cc51-5b89-a187-2a3440501562": {
+      "demand": {
+        "compute_mmac_s": 4.0,
+        "power_mw": 0.2,
+        "ram_kib": 24.0
+      },
+      "name": "Route audio blocks",
+      "wcet_ms": 0.2
+    },
+    "9721739d-9cba-57ab-a422-8982c4aeaada": {
+      "demand": {
+        "compute_mmac_s": 2.0,
+        "power_mw": 0.1,
+        "ram_kib": 32.0
+      },
+      "name": "Load fit coefficients",
+      "wcet_ms": 0.2
+    },
+    "bfac7564-691a-5c07-aef8-e65ad50aa5bd": {
+      "demand": {
+        "compute_mmac_s": 14.0,
+        "power_mw": 0.55,
+        "ram_kib": 64.0
+      },
+      "name": "Run multiband compression",
+      "wcet_ms": 1.1
+    },
+    "e6a23585-5d9e-51c3-8c7d-c8315b243eaf": {
+      "demand": {
+        "compute_mmac_s": 8.0,
+        "power_mw": 0.45,
+        "ram_kib": 32.0
+      },
+      "name": "Sample paired microphones",
+      "wcet_ms": 0.6
+    },
+    "ea5cfb1f-d08a-551c-8aec-6d778eb2a462": {
+      "demand": {
+        "compute_mmac_s": 140.0,
+        "power_mw": 2.8,
+        "ram_kib": 384.0
+      },
+      "name": "Estimate neural speech mask",
+      "wcet_ms": 4.0
+    },
+    "f987e0ef-1d3b-5250-89ff-f171e69a9b35": {
+      "demand": {
+        "compute_mmac_s": 28.0,
+        "power_mw": 0.6,
+        "ram_kib": 64.0
+      },
+      "name": "Run DSP feedback filter",
+      "wcet_ms": 2.5
+    },
+    "f9ad3925-0347-5adf-a5a5-35166c623352": {
+      "demand": {
+        "compute_mmac_s": 4.0,
+        "power_mw": 0.4,
+        "ram_kib": 16.0
+      },
+      "name": "Drive ear receiver",
+      "wcet_ms": 0.2
+    }
+  },
+  "latency_chains": {
+    "DNN-SPEECH-FRAME": {
+      "deadline_ms": 10.0,
+      "functions": [
+        "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+        "52ed2901-cc51-5b89-a187-2a3440501562",
+        "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+        "00e8bb7d-574b-5d28-a503-237be459e699",
+        "f987e0ef-1d3b-5250-89ff-f171e69a9b35",
+        "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+        "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+        "f9ad3925-0347-5adf-a5a5-35166c623352"
+      ],
+      "label": "Local DNN neural mask frame across DSP<->NPU (8.0 ms vs 10.0 ms deadline)",
+      "requirement_ids": [
+        "REQ-VOICE-01",
+        "REQ-MODE-01",
+        "REQ-TIME-01",
+        "REQ-FIT-01"
+      ]
+    },
+    "EVERYDAY-BYPASS-FRAME": {
+      "deadline_ms": 5.0,
+      "functions": [
+        "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+        "00e8bb7d-574b-5d28-a503-237be459e699",
+        "f987e0ef-1d3b-5250-89ff-f171e69a9b35",
+        "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+        "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+        "f9ad3925-0347-5adf-a5a5-35166c623352"
+      ],
+      "label": "Everyday reference bypass frame (3.0 ms vs 5.0 ms deadline)",
+      "requirement_ids": [
+        "REQ-FIT-01",
+        "REQ-VOICE-01",
+        "REQ-TIME-01"
+      ]
+    },
+    "MVDR-SPEECH-FRAME": {
+      "deadline_ms": 10.0,
+      "functions": [
+        "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+        "52ed2901-cc51-5b89-a187-2a3440501562",
+        "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+        "00e8bb7d-574b-5d28-a503-237be459e699",
+        "f987e0ef-1d3b-5250-89ff-f171e69a9b35",
+        "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+        "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+        "f9ad3925-0347-5adf-a5a5-35166c623352"
+      ],
+      "label": "MVDR beamforming audio frame (5.0 ms vs 10.0 ms deadline)",
+      "requirement_ids": [
+        "REQ-VOICE-01",
+        "REQ-MODE-01",
+        "REQ-TIME-01",
+        "REQ-FIT-01"
+      ]
+    }
+  },
+  "link_properties": {
+    "1bbc668a-cf4a-5c03-9e86-2ef280e93d67": {
+      "bandwidth_kbps": 2048.0,
+      "latency_ms": 0.4,
+      "name": "NPU Interconnect"
+    },
+    "2efcb5cd-2e54-50fa-9bff-b285bdf46bfb": {
+      "bandwidth_kbps": 2048.0,
+      "latency_ms": 0.4,
+      "name": "I2S Audio Bus"
+    },
+    "9f895c73-64a4-53e5-96a9-13898823562d": {
+      "bandwidth_kbps": 1024.0,
+      "latency_ms": 0.2,
+      "name": "Class-D Drive Bus"
+    }
+  },
+  "model_name": "Hearing Aid Product Family",
+  "node_capacities": {
+    "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880": {
+      "capacity": {
+        "compute_mmac_s": 16.0,
+        "power_mw": 1.2,
+        "ram_kib": 64.0
+      },
+      "name": "Receiver Power Stage"
+    },
+    "99920ecc-fd3c-5707-b91a-d5b7877462db": {
+      "capacity": {
+        "compute_mmac_s": 90.0,
+        "power_mw": 3.0,
+        "ram_kib": 384.0
+      },
+      "name": "Audio DSP"
+    },
+    "acf339f4-dd72-5908-a6f1-9b70e5365076": {
+      "capacity": {
+        "compute_mmac_s": 20.0,
+        "power_mw": 1.0,
+        "ram_kib": 64.0
+      },
+      "name": "Acoustic Front-End ASIC"
+    },
+    "bd0d6f2c-eb8c-574b-86d2-76acbda569b8": {
+      "capacity": {
+        "compute_mmac_s": 180.0,
+        "power_mw": 3.8,
+        "ram_kib": 512.0
+      },
+      "name": "Neural Accelerator (NPU)"
+    }
+  },
+  "resources": {
+    "compute_mmac_s": {
+      "label": "Compute",
+      "unit": "MMAC/s"
+    },
+    "power_mw": {
+      "label": "Active Power",
+      "unit": "mW"
+    },
+    "ram_kib": {
+      "label": "SRAM",
+      "unit": "KiB"
+    }
+  },
+  "schema_version": 1
+}

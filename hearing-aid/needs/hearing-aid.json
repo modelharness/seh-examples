@@ -1,0 +1,5257 @@
+{
+  "assumptions": [
+    {
+      "id": "ASM-SCOPE",
+      "resolution_question": "Confirm bilateral wireless synchronization, form-factor battery capacity, and clinical audiological targets in phase 2.",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "Single-ear modular digital hearing aid with 4 hardware nodes (Front-End ASIC, Audio DSP, Neural Accelerator NPU, Receiver Power Stage), external fitting tool, and at most one active speech enhancement provider per frame.",
+      "status": "draft"
+    }
+  ],
+  "decisions": [
+    {
+      "alternatives": [
+        "Essential / Base cell / Base RAM",
+        "Essential / Larger cell / Base RAM",
+        "Neural / Larger cell / Base RAM",
+        "Flex / Larger cell / Extra RAM"
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "DEC-HA-001",
+      "question": "Select baseline product configuration and memory/battery envelope for phase-1 platform validation.",
+      "rationale": "Awaiting engineering review of parametric trade study and HW/SW co-design margins.",
+      "selected_alternative": null,
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "status": "draft"
+    },
+    {
+      "alternatives": [
+        "Alt A: Unallocated LA draft (rejected \u2014 structural gaps)",
+        "Alt B: Software LMS filter on Audio DSP (rejected \u2014 exceeds DSP capacity and 10 ms DNN deadline)",
+        "Alt C: Hardware-assisted FIR filter in Acoustic Front-End ASIC (candidate \u2014 100/100 lint, 0 co-design errors)"
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "DEC-CR-001",
+      "question": "CR-001: Select architectural placement for Adaptive Feedback Cancellation while meeting <= 10 ms latency and node budgets.",
+      "rationale": "Awaiting formal engineering sign-off after comparing Alt A, Alt B, and Alt C.",
+      "selected_alternative": null,
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "status": "draft"
+    }
+  ],
+  "links": [
+    {
+      "id": "LINK-HA-001",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cspeaker.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-002",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cspeaker.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-003",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cspeaker.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-004",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-005",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-006",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-007",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-008",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-009",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-010",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-011",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-012",
+      "model_id": "034cb99b-c9ff-4505-99dd-4258bf624bf5",
+      "rationale": "Model anchor OA parent_id for OP-OA-cwearer.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-013",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-ftalk.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-014",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-ftalk.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-015",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-ftalk.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-016",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-ffit.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-017",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-ffit.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-018",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-fchoose.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-019",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-fchoose.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-020",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-fchoose.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-021",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-fchoose.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-022",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-fchoose.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-023",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-fhear.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-024",
+      "model_id": "d49881fb-9cae-49aa-b6d4-aab32f0e6fb9",
+      "rationale": "Model anchor OA parent_id for OP-OA-fhear.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-97a7ed1eb6e328fbfc826ffa",
+      "model_id": "7038f543-37ce-565b-a2b6-3f27f19212a1",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-deaba7f1fdaf09e2dfb43120",
+      "model_id": "7038f543-37ce-565b-a2b6-3f27f19212a1",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9ac94df7f5fb86b1cde46c01",
+      "model_id": "7038f543-37ce-565b-a2b6-3f27f19212a1",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-ftalk. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b63ab9407e8cfc7feba44b39",
+      "model_id": "d4f02d40-9d07-5afb-b983-7ef8d469d9c0",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4e46e9b3f832d1f6014c297f",
+      "model_id": "d4f02d40-9d07-5afb-b983-7ef8d469d9c0",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cf6ece161e200e8d29e14abd",
+      "model_id": "a8d51c19-659b-577f-ad72-21ad7bf96fb4",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-989fcb604a7946efb00dcedf",
+      "model_id": "a8d51c19-659b-577f-ad72-21ad7bf96fb4",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e8fdd619b25af20582422ae2",
+      "model_id": "a8d51c19-659b-577f-ad72-21ad7bf96fb4",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-0b754a2f57c69405b87ab775",
+      "model_id": "a8d51c19-659b-577f-ad72-21ad7bf96fb4",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e70b2e92ba63d47f26bf5247",
+      "model_id": "a8d51c19-659b-577f-ad72-21ad7bf96fb4",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fchoose. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-390c2692e769581b87ffaf5a",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-c5488498de06431abe4cabfd",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7b0716e39c7374d883ee3a46",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4a6b48e19f0731def3f66cfe",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-96aceb4124cae913bde276eb",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7553c4cea75cd2eb5fa5b4f0",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2d78870d7c07e00506084ee0",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-39bccc0b057e75e460a61a40",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ed0cf60e33c23eb815aeb753",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-dede250e9e36544cd0a7c8f6",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-aa4f654ebe07f802bb90fb4c",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-95e277c6f5635f3f316471ed",
+      "model_id": "e0c12c81-a1a0-5d14-9f24-65b0129c512d",
+      "rationale": "Candidate function from PROP-HA-OA / OP-OA-fhear. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-047",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cspeaker.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-048",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cspeaker.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-049",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cspeaker.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-050",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-051",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-052",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-053",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-054",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-055",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-056",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-057",
+      "model_id": "2f8bb4bf-efca-4a4d-9042-1bc141db3a6e",
+      "rationale": "Model anchor SA parent_id for OP-SA-cwearer.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-058",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-ftalk.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-059",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-ftalk.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-060",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-ftalk.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-061",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-ffit.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-062",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-ffit.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-063",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-fchoose.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-064",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-fchoose.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-065",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-fchoose.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-066",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-fchoose.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-067",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-fchoose.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-068",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-fhear.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-069",
+      "model_id": "1a77f170-1590-40c5-8b88-2bae9f746c59",
+      "rationale": "Model anchor SA parent_id for OP-SA-fcapture.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-070",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-acapture.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-071",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-acapture.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-072",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-acapture.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-073",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-acapture.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-074",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-aselect.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-075",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-aselect.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-076",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-aselect.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-077",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-aselect.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-078",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-aselect.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-079",
+      "model_id": "a8d51c19-659b-577f-ad72-21ad7bf96fb4",
+      "rationale": "Model anchor SA realized_id for OP-SA-rselect.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-080",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-again.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-081",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-again.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-082",
+      "model_id": "df51bf41-b0f7-4c14-9b0a-0065e09438d6",
+      "rationale": "Model anchor SA component_id for OP-SA-aout.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-083",
+      "model_id": "6cf6cbbc-96d8-53e7-99bd-aacf1c11b424",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-escene.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-084",
+      "model_id": "6cf6cbbc-96d8-53e7-99bd-aacf1c11b424",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-escene.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-085",
+      "model_id": "6cf6cbbc-96d8-53e7-99bd-aacf1c11b424",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-escene.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-086",
+      "model_id": "876378f3-ea77-51c5-b467-d5cbc4bcf103",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-efit.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-087",
+      "model_id": "876378f3-ea77-51c5-b467-d5cbc4bcf103",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-efit.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-088",
+      "model_id": "f93df787-d431-53ad-bf61-936505aaf4a3",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-emode.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-089",
+      "model_id": "f93df787-d431-53ad-bf61-936505aaf4a3",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-emode.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-090",
+      "model_id": "f93df787-d431-53ad-bf61-936505aaf4a3",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-emode.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-091",
+      "model_id": "f93df787-d431-53ad-bf61-936505aaf4a3",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-emode.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-092",
+      "model_id": "f93df787-d431-53ad-bf61-936505aaf4a3",
+      "rationale": "Model anchor SA realizes_exchange_id for OP-SA-emode.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-90321798b5d7bb0fb45909f7",
+      "model_id": "5d91aa72-7d0b-5a4b-bbed-2046e8d4382e",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8c67c6f4cbb69e975a503706",
+      "model_id": "5d91aa72-7d0b-5a4b-bbed-2046e8d4382e",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e4e254087cca8746ef08060c",
+      "model_id": "5d91aa72-7d0b-5a4b-bbed-2046e8d4382e",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-ftalk. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-279d750af72e9170ddeed86b",
+      "model_id": "4498aa90-eac8-5720-bab3-f664b026f2dc",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-72c5aa666ffae43e16c82ea6",
+      "model_id": "4498aa90-eac8-5720-bab3-f664b026f2dc",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e28f2a8e7f442a39b6cb8f9b",
+      "model_id": "41747a01-7259-5804-8a67-c4b53d501537",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-867bda1b31c7971b21fe8687",
+      "model_id": "41747a01-7259-5804-8a67-c4b53d501537",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5268928b743ae438d242bf45",
+      "model_id": "41747a01-7259-5804-8a67-c4b53d501537",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-c9a28a1cabe61ca2fff3131a",
+      "model_id": "41747a01-7259-5804-8a67-c4b53d501537",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-76cdc370292d1ff32c7fe5f0",
+      "model_id": "41747a01-7259-5804-8a67-c4b53d501537",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fchoose. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-dc6a7718a86e8d5ffdedf0ef",
+      "model_id": "5ceba862-1d6c-5dc3-9536-bdc0eeb06150",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-238c69b6611e0c94e5f0b586",
+      "model_id": "5ceba862-1d6c-5dc3-9536-bdc0eeb06150",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-74a4b8527539905144111a25",
+      "model_id": "5ceba862-1d6c-5dc3-9536-bdc0eeb06150",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fhear. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-31b99bd0d6b399f19b500789",
+      "model_id": "5ceba862-1d6c-5dc3-9536-bdc0eeb06150",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8e1ee9cc49a18821ee572dc9",
+      "model_id": "5ceba862-1d6c-5dc3-9536-bdc0eeb06150",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-92bca94a8101a9cf774e814a",
+      "model_id": "5ceba862-1d6c-5dc3-9536-bdc0eeb06150",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fhear. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9d9ab8a5c1cc49f517c6a155",
+      "model_id": "62ef0ab8-4147-5fec-9c9a-30c268e8956d",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fcapture. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4bb38e06c725843d051bc229",
+      "model_id": "62ef0ab8-4147-5fec-9c9a-30c268e8956d",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fcapture. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d01c0add204e7eaab745dfa7",
+      "model_id": "62ef0ab8-4147-5fec-9c9a-30c268e8956d",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fcapture. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b0bc74bda0780a4ed47860b4",
+      "model_id": "62ef0ab8-4147-5fec-9c9a-30c268e8956d",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fcapture. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9b9d22bf277989f477ae4ed9",
+      "model_id": "5cd02776-4958-59a3-a566-515168f49334",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fselect. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-fe3319b1e819be1bdef5475d",
+      "model_id": "5cd02776-4958-59a3-a566-515168f49334",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fselect. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-15d05a83d6fdec0dc310b768",
+      "model_id": "5cd02776-4958-59a3-a566-515168f49334",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fselect. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a5e2242457d531f232a6b8de",
+      "model_id": "5cd02776-4958-59a3-a566-515168f49334",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fselect. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e22a514c636e2773b52dad0d",
+      "model_id": "5cd02776-4958-59a3-a566-515168f49334",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fselect. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-54aa319ef314bfbd54c7e95f",
+      "model_id": "5cd02776-4958-59a3-a566-515168f49334",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fselect. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2a8fa4291109fe0e5f2c5859",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e8f23a224009074d2aa706b6",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-90c51f852e750d8bb56e4c3c",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d446d2c55aeaf57a9425e9f5",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a54dd1abda64fdd927875ac3",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-667a6fa8b19a8f524cbf8c21",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b4de0d20b33545e18af7c162",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a93bfb691ab6d6c8d5b0ccc1",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5af41ef277ad9485b5ed524d",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fenhance. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-82d727c1de57c9b231f0c5e9",
+      "model_id": "eccbe57b-9f55-557a-9e5e-3710f45f67a0",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fgain. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-02b02f2c597e24948fb3cdc5",
+      "model_id": "eccbe57b-9f55-557a-9e5e-3710f45f67a0",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fgain. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d788cc6e9ce3c356ae8ba0be",
+      "model_id": "eccbe57b-9f55-557a-9e5e-3710f45f67a0",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fgain. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9c679c83a23bbf778147ef47",
+      "model_id": "eccbe57b-9f55-557a-9e5e-3710f45f67a0",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fgain. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-de1bcc3018f061134606fe28",
+      "model_id": "7bce2c15-7715-5455-9d84-3cfdb5b907c4",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fout. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-300f6edd68f4735c3f7f1b59",
+      "model_id": "7bce2c15-7715-5455-9d84-3cfdb5b907c4",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fout. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f93da45697b3fe0a19682b37",
+      "model_id": "7bce2c15-7715-5455-9d84-3cfdb5b907c4",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fout. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-c941ec1ba99005bbbde14e50",
+      "model_id": "7bce2c15-7715-5455-9d84-3cfdb5b907c4",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fout. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-aa5e0e3a2807b5e0b51b6a68",
+      "model_id": "7bce2c15-7715-5455-9d84-3cfdb5b907c4",
+      "rationale": "Candidate function from PROP-HA-SA / OP-SA-fout. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-137",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cspeaker.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-138",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cspeaker.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-139",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cspeaker.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-140",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-141",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-142",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-143",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-144",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-145",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-146",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-147",
+      "model_id": "b5155544-78df-4021-a818-d1ec6415e199",
+      "rationale": "Model anchor LA parent_id for OP-LA-cwearer.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-148",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cinput.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-149",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cinput.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-150",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cinput.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-151",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cinput.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-152",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cpolicy.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-153",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cpolicy.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-154",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cpolicy.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-155",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cpolicy.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-156",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cpolicy.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-157",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cpolicy.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-158",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cfitting.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-159",
+      "model_id": "324a21e8-c454-4683-a878-b2fd94252a90",
+      "rationale": "Model anchor LA parent_id for OP-LA-cfitting.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-160",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-ftalk.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-161",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-ftalk.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-162",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-ftalk.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-163",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-ffit.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-164",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-ffit.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-165",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-fchoose.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-166",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-fchoose.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-167",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-fchoose.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-168",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-fchoose.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-169",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-fchoose.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-170",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-fhear.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-171",
+      "model_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+      "rationale": "Model anchor LA parent_id for OP-LA-fcapture.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-172",
+      "model_id": "1e7cc7c7-5afa-5225-b480-fb646ac2f946",
+      "rationale": "Model anchor LA realized_id for OP-LA-rcheck.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-173",
+      "model_id": "eccbe57b-9f55-557a-9e5e-3710f45f67a0",
+      "rationale": "Model anchor LA realized_id for OP-LA-rprofile.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-174",
+      "model_id": "0da1da49-606d-59a1-b7ed-1774e5995a65",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-escene.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-175",
+      "model_id": "0da1da49-606d-59a1-b7ed-1774e5995a65",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-escene.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-176",
+      "model_id": "0da1da49-606d-59a1-b7ed-1774e5995a65",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-escene.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-177",
+      "model_id": "332362a6-b364-55ae-867a-5a67a74da7fb",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-efit.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-178",
+      "model_id": "332362a6-b364-55ae-867a-5a67a74da7fb",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-efit.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-179",
+      "model_id": "074e31d3-ce3f-5fda-9421-6a3d9bb60cad",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-emode.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-180",
+      "model_id": "074e31d3-ce3f-5fda-9421-6a3d9bb60cad",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-emode.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-181",
+      "model_id": "074e31d3-ce3f-5fda-9421-6a3d9bb60cad",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-emode.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-182",
+      "model_id": "074e31d3-ce3f-5fda-9421-6a3d9bb60cad",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-emode.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-183",
+      "model_id": "074e31d3-ce3f-5fda-9421-6a3d9bb60cad",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-emode.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-184",
+      "model_id": "783d4c16-1bad-558c-a0c9-10c6bb9a45a5",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaudio.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-185",
+      "model_id": "783d4c16-1bad-558c-a0c9-10c6bb9a45a5",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaudio.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-186",
+      "model_id": "783d4c16-1bad-558c-a0c9-10c6bb9a45a5",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaudio.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-187",
+      "model_id": "783d4c16-1bad-558c-a0c9-10c6bb9a45a5",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaudio.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-188",
+      "model_id": "46fdf445-ab0d-53ec-924f-aeccc4d27aca",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-epolicy.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-189",
+      "model_id": "46fdf445-ab0d-53ec-924f-aeccc4d27aca",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-epolicy.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-190",
+      "model_id": "46fdf445-ab0d-53ec-924f-aeccc4d27aca",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-epolicy.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-191",
+      "model_id": "46fdf445-ab0d-53ec-924f-aeccc4d27aca",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-epolicy.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-192",
+      "model_id": "46fdf445-ab0d-53ec-924f-aeccc4d27aca",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-epolicy.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-193",
+      "model_id": "d74d4bae-912b-5c2c-b1d6-7e384af02b02",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eselected.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-194",
+      "model_id": "d74d4bae-912b-5c2c-b1d6-7e384af02b02",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eselected.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-195",
+      "model_id": "d74d4bae-912b-5c2c-b1d6-7e384af02b02",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eselected.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-196",
+      "model_id": "d74d4bae-912b-5c2c-b1d6-7e384af02b02",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eselected.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-197",
+      "model_id": "d74d4bae-912b-5c2c-b1d6-7e384af02b02",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eselected.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-198",
+      "model_id": "d74d4bae-912b-5c2c-b1d6-7e384af02b02",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eselected.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-199",
+      "model_id": "e7437c34-c7e7-5c96-907a-9392df1cf4da",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaided.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-200",
+      "model_id": "e7437c34-c7e7-5c96-907a-9392df1cf4da",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaided.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-201",
+      "model_id": "e7437c34-c7e7-5c96-907a-9392df1cf4da",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaided.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-202",
+      "model_id": "e7437c34-c7e7-5c96-907a-9392df1cf4da",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-eaided.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-203",
+      "model_id": "a444afa6-fb14-5227-8082-7946d6a499ab",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-esound.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-204",
+      "model_id": "a444afa6-fb14-5227-8082-7946d6a499ab",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-esound.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-205",
+      "model_id": "a444afa6-fb14-5227-8082-7946d6a499ab",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-esound.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-206",
+      "model_id": "a444afa6-fb14-5227-8082-7946d6a499ab",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-esound.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-207",
+      "model_id": "a444afa6-fb14-5227-8082-7946d6a499ab",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-esound.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-208",
+      "model_id": "a444afa6-fb14-5227-8082-7946d6a499ab",
+      "rationale": "Model anchor LA realizes_exchange_id for OP-LA-esound.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-209",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-210",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-211",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-212",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-213",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-214",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-215",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-216",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-217",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-218",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-219",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-220",
+      "model_id": "45652583-9882-4e8d-9e91-c85c535a29a9",
+      "rationale": "Model anchor LA parent_id for OP-LA-ei_scene.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-c5db2da900e8a0eacc2101c8",
+      "model_id": "1f1f73bd-ad93-5016-ba4a-46545f8bfad8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ab90f80214b626337d1e54d8",
+      "model_id": "1f1f73bd-ad93-5016-ba4a-46545f8bfad8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f0c3d822175f23420d00c45b",
+      "model_id": "1f1f73bd-ad93-5016-ba4a-46545f8bfad8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-ftalk. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-709f3ff7bdb41b7e9348cde2",
+      "model_id": "a4075bb8-cc4d-527e-a906-e955dbb5dff4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-97db08cfb15ba0c2596e3ba4",
+      "model_id": "a4075bb8-cc4d-527e-a906-e955dbb5dff4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2a4a265e04dd8fcc742c33c5",
+      "model_id": "2a1c4fef-d85c-5345-bc2f-aa9c5bf0bfc9",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a4fc389300a3ff2154a7703b",
+      "model_id": "2a1c4fef-d85c-5345-bc2f-aa9c5bf0bfc9",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f09372b77aac2f275c79bd7d",
+      "model_id": "2a1c4fef-d85c-5345-bc2f-aa9c5bf0bfc9",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cadaa99d10bd0a1e21710ca4",
+      "model_id": "2a1c4fef-d85c-5345-bc2f-aa9c5bf0bfc9",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d1f6de230d4835346f0f6936",
+      "model_id": "2a1c4fef-d85c-5345-bc2f-aa9c5bf0bfc9",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fchoose. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-04c667cbb29239e28c23d8da",
+      "model_id": "704493bf-e489-5477-9ccd-94fd2f139c33",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5d879a4eec7e447cb3e23d58",
+      "model_id": "704493bf-e489-5477-9ccd-94fd2f139c33",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2f4946887a63efe79bca21a3",
+      "model_id": "704493bf-e489-5477-9ccd-94fd2f139c33",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fhear. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-6b5b7a5821264073b308b67c",
+      "model_id": "704493bf-e489-5477-9ccd-94fd2f139c33",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b4cabf871560f024df8726eb",
+      "model_id": "704493bf-e489-5477-9ccd-94fd2f139c33",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cb52feedf2f29f5edd1ae497",
+      "model_id": "704493bf-e489-5477-9ccd-94fd2f139c33",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fhear. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ae167355a1ddffd6017ec46f",
+      "model_id": "81f8d9af-0340-5af7-81d6-374c44b7deaa",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcapture. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4d7a92b7ea52a980a1a463df",
+      "model_id": "81f8d9af-0340-5af7-81d6-374c44b7deaa",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcapture. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-12b1bf58bfebbf4227c32531",
+      "model_id": "81f8d9af-0340-5af7-81d6-374c44b7deaa",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcapture. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ae646500e2664c8eb741dd39",
+      "model_id": "81f8d9af-0340-5af7-81d6-374c44b7deaa",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcapture. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e83b0a1b6ecd4aea35ec180d",
+      "model_id": "b6bfc81d-564b-5faf-a63b-2a46dc78cd06",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fselect. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-16e5ecc70f81ee0db169d252",
+      "model_id": "b6bfc81d-564b-5faf-a63b-2a46dc78cd06",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fselect. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-64d37705a989799462bce647",
+      "model_id": "b6bfc81d-564b-5faf-a63b-2a46dc78cd06",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fselect. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8418d4bf03666c5d8dcc6014",
+      "model_id": "b6bfc81d-564b-5faf-a63b-2a46dc78cd06",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fselect. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-be5fc256de8d7a979028d3bc",
+      "model_id": "b6bfc81d-564b-5faf-a63b-2a46dc78cd06",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fselect. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5e4f2eaee6b14e1cb9894c09",
+      "model_id": "b6bfc81d-564b-5faf-a63b-2a46dc78cd06",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fselect. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e696a2b152a89d801c93ab1b",
+      "model_id": "75091b39-2336-55be-951f-994498f78de4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-froute. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-656a9b156b6d5c6506a569b3",
+      "model_id": "75091b39-2336-55be-951f-994498f78de4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-froute. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-617891c88f1ad57111a90fdb",
+      "model_id": "75091b39-2336-55be-951f-994498f78de4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-froute. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-67007b6946c2b49f41c43dd3",
+      "model_id": "75091b39-2336-55be-951f-994498f78de4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-froute. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-40cd7e6c9a3eb7056035dcfc",
+      "model_id": "75091b39-2336-55be-951f-994498f78de4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-froute. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b973fa04814ceca1b7d84c52",
+      "model_id": "75091b39-2336-55be-951f-994498f78de4",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-froute. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-66ce6fb3c0e41b6030263f7b",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4feeb7c9a0359a7c0e6b9e53",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7d19a5196ec84744efbc0625",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-60a80ee56cf67ad8f27c8370",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a429554af8d6dc5b2055fd06",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8c5aa648a5d9e79c3632901d",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5f8ec1c34df68af17e37ffc3",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9f00d64324e2be34925b1cd8",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-588d453099d209aad3dd5077",
+      "model_id": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fengine. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a8c26238f6d9ca2840e029fc",
+      "model_id": "8cfe9770-ed83-5548-9970-33c90490ddf8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcheck. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f6fad47ef0ec45a0243b4e74",
+      "model_id": "8cfe9770-ed83-5548-9970-33c90490ddf8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcheck. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-bba277b0a340b15bffc79ba5",
+      "model_id": "8cfe9770-ed83-5548-9970-33c90490ddf8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcheck. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4e7052ba01d030fdc7ad693a",
+      "model_id": "8cfe9770-ed83-5548-9970-33c90490ddf8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcheck. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-dc1e0a3c37d22744d4af4fb7",
+      "model_id": "8cfe9770-ed83-5548-9970-33c90490ddf8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcheck. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-380f8dc2a64b8206eb506877",
+      "model_id": "8cfe9770-ed83-5548-9970-33c90490ddf8",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fcheck. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-883547a5eaa09eca3da59adf",
+      "model_id": "09fd3684-9f36-5167-9d24-6fb289e354d0",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fprofile. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2fe03fde5bd5605b0d28c233",
+      "model_id": "09fd3684-9f36-5167-9d24-6fb289e354d0",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fprofile. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ed032fc5a74db30d0728728b",
+      "model_id": "09fd3684-9f36-5167-9d24-6fb289e354d0",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fprofile. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-33cffe82a3dc2ffad42f8fda",
+      "model_id": "702c5735-b308-5106-a3be-e41be23a1013",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fgain. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ce380e8249a7d5a8fe51fd70",
+      "model_id": "702c5735-b308-5106-a3be-e41be23a1013",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fgain. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-af940a8d1665822a448b860f",
+      "model_id": "702c5735-b308-5106-a3be-e41be23a1013",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fgain. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3cc42c541938eea48365f093",
+      "model_id": "702c5735-b308-5106-a3be-e41be23a1013",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fgain. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9bec7965041a55c3a4e1ab92",
+      "model_id": "1b0ab3f4-abb7-5a38-9e80-d8898e04b37d",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fout. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-808ce2fb5e10c000b4bb7b60",
+      "model_id": "1b0ab3f4-abb7-5a38-9e80-d8898e04b37d",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fout. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-86b3d891ed24ccb8c3fdfe3a",
+      "model_id": "1b0ab3f4-abb7-5a38-9e80-d8898e04b37d",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fout. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9c8d68b5a2057a6fd43ea762",
+      "model_id": "1b0ab3f4-abb7-5a38-9e80-d8898e04b37d",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fout. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2c646c23ff8f24e644ff6013",
+      "model_id": "1b0ab3f4-abb7-5a38-9e80-d8898e04b37d",
+      "rationale": "Candidate function from PROP-HA-LA / OP-LA-fout. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-280",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cspeaker.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-281",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cspeaker.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-282",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cspeaker.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-283",
+      "model_id": "42e60514-6ced-58f1-875b-826039a9fe87",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcspeaker.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-284",
+      "model_id": "42e60514-6ced-58f1-875b-826039a9fe87",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcspeaker.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-285",
+      "model_id": "42e60514-6ced-58f1-875b-826039a9fe87",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcspeaker.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-286",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-287",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-288",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-289",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-290",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-291",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-292",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-293",
+      "model_id": "c48128ae-4e63-41fb-87bc-bfe5aa1016c2",
+      "rationale": "Model anchor PA parent_id for OP-PA-cwearer.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-294",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-295",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-296",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-297",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-298",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-299",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-300",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-301",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-302",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-303",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-304",
+      "model_id": "a2a10275-6dfd-5849-b01c-7e8c97206637",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcwearer.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-305",
+      "model_id": "f8914d0f-e0de-51fd-b6d8-57632bb71110",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcfitter.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-306",
+      "model_id": "f8914d0f-e0de-51fd-b6d8-57632bb71110",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcfitter.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-307",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cinput.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-308",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cinput.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-309",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cinput.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-310",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cinput.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-311",
+      "model_id": "85c44038-9141-5037-a0cc-a3c6a2421140",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcinput.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-312",
+      "model_id": "85c44038-9141-5037-a0cc-a3c6a2421140",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcinput.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-313",
+      "model_id": "85c44038-9141-5037-a0cc-a3c6a2421140",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcinput.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-314",
+      "model_id": "85c44038-9141-5037-a0cc-a3c6a2421140",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcinput.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-315",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cpolicy.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-316",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cpolicy.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-317",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cpolicy.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-318",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cpolicy.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-319",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cpolicy.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-320",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cpolicy.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-321",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-322",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-323",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-324",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-325",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-326",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-327",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-328",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-329",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-330",
+      "model_id": "31f361b4-82c5-5a86-aff2-da5c64bea28b",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcpolicy.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-331",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-332",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-333",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-334",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-335",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-336",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-337",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-338",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-339",
+      "model_id": "35ceaf90-a45d-5385-831a-6bfb0cbfea3a",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcdsp.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-340",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cfitting.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-341",
+      "model_id": "2c36d74a-adeb-45bb-b93e-204c61b63174",
+      "rationale": "Model anchor PA parent_id for OP-PA-cfitting.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-342",
+      "model_id": "f6c4100c-bb89-5727-bb28-2cce5f241344",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcfitting.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-343",
+      "model_id": "f6c4100c-bb89-5727-bb28-2cce5f241344",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcfitting.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-344",
+      "model_id": "f6c4100c-bb89-5727-bb28-2cce5f241344",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcfitting.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-345",
+      "model_id": "f6c4100c-bb89-5727-bb28-2cce5f241344",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcfitting.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-346",
+      "model_id": "f6c4100c-bb89-5727-bb28-2cce5f241344",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcfitting.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-347",
+      "model_id": "c54fb7ac-796d-5a42-8348-c4c29a4a32d7",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcoutput.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-348",
+      "model_id": "c54fb7ac-796d-5a42-8348-c4c29a4a32d7",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcoutput.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-349",
+      "model_id": "c54fb7ac-796d-5a42-8348-c4c29a4a32d7",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcoutput.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-350",
+      "model_id": "c54fb7ac-796d-5a42-8348-c4c29a4a32d7",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcoutput.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-351",
+      "model_id": "c54fb7ac-796d-5a42-8348-c4c29a4a32d7",
+      "rationale": "Model anchor PA realized_id for OP-PA-rcoutput.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-352",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-ftalk.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-353",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-ftalk.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-354",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-ftalk.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-355",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-ffit.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-356",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-ffit.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-357",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-fchoose.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-358",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-fchoose.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-359",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-fchoose.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-360",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-fchoose.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-361",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-fchoose.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-362",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-fhear.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-363",
+      "model_id": "105d39ce-f788-42bf-a90e-1c383b18a679",
+      "rationale": "Model anchor PA parent_id for OP-PA-fcapture.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-364",
+      "model_id": "95acc396-1303-5dbb-8485-cd703221bc2c",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-escene.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-365",
+      "model_id": "95acc396-1303-5dbb-8485-cd703221bc2c",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-escene.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-366",
+      "model_id": "95acc396-1303-5dbb-8485-cd703221bc2c",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-escene.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-367",
+      "model_id": "d6622d84-ff14-5754-b524-9c4c8fec742c",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-efit.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-368",
+      "model_id": "d6622d84-ff14-5754-b524-9c4c8fec742c",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-efit.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-369",
+      "model_id": "5d823952-8a22-5f3f-b19b-b10ee54fbf2a",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-emode.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-370",
+      "model_id": "5d823952-8a22-5f3f-b19b-b10ee54fbf2a",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-emode.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-371",
+      "model_id": "5d823952-8a22-5f3f-b19b-b10ee54fbf2a",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-emode.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-372",
+      "model_id": "5d823952-8a22-5f3f-b19b-b10ee54fbf2a",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-emode.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-373",
+      "model_id": "5d823952-8a22-5f3f-b19b-b10ee54fbf2a",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-emode.",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-374",
+      "model_id": "a8d42bfc-652e-5c2d-b37f-d7b09cc52b97",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaudio.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-375",
+      "model_id": "a8d42bfc-652e-5c2d-b37f-d7b09cc52b97",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaudio.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-376",
+      "model_id": "a8d42bfc-652e-5c2d-b37f-d7b09cc52b97",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaudio.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-377",
+      "model_id": "a8d42bfc-652e-5c2d-b37f-d7b09cc52b97",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaudio.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-378",
+      "model_id": "a13b128a-db38-5e2f-a91b-0b464b21b05d",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-epolicy.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-379",
+      "model_id": "a13b128a-db38-5e2f-a91b-0b464b21b05d",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-epolicy.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-380",
+      "model_id": "a13b128a-db38-5e2f-a91b-0b464b21b05d",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-epolicy.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-381",
+      "model_id": "a13b128a-db38-5e2f-a91b-0b464b21b05d",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-epolicy.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-382",
+      "model_id": "a13b128a-db38-5e2f-a91b-0b464b21b05d",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-epolicy.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-383",
+      "model_id": "dab06af9-bd48-5eb1-ab63-086dc74d856b",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eselected.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-384",
+      "model_id": "dab06af9-bd48-5eb1-ab63-086dc74d856b",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eselected.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-385",
+      "model_id": "dab06af9-bd48-5eb1-ab63-086dc74d856b",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eselected.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-386",
+      "model_id": "dab06af9-bd48-5eb1-ab63-086dc74d856b",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eselected.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-387",
+      "model_id": "dab06af9-bd48-5eb1-ab63-086dc74d856b",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eselected.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-388",
+      "model_id": "dab06af9-bd48-5eb1-ab63-086dc74d856b",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eselected.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-389",
+      "model_id": "45bb18ec-8767-5afd-b136-c37ae250533f",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaided.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-390",
+      "model_id": "45bb18ec-8767-5afd-b136-c37ae250533f",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaided.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-391",
+      "model_id": "45bb18ec-8767-5afd-b136-c37ae250533f",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaided.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-392",
+      "model_id": "45bb18ec-8767-5afd-b136-c37ae250533f",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eaided.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-393",
+      "model_id": "3073100b-a13c-54a8-b223-38cf3bd995a9",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-esound.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-394",
+      "model_id": "3073100b-a13c-54a8-b223-38cf3bd995a9",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-esound.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-395",
+      "model_id": "3073100b-a13c-54a8-b223-38cf3bd995a9",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-esound.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-396",
+      "model_id": "3073100b-a13c-54a8-b223-38cf3bd995a9",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-esound.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-397",
+      "model_id": "3073100b-a13c-54a8-b223-38cf3bd995a9",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-esound.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-398",
+      "model_id": "3073100b-a13c-54a8-b223-38cf3bd995a9",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-esound.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-399",
+      "model_id": "eec0ead9-1c6e-5402-9ed8-684d54caac53",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-ecoeff.",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-400",
+      "model_id": "eec0ead9-1c6e-5402-9ed8-684d54caac53",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-ecoeff.",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-401",
+      "model_id": "eec0ead9-1c6e-5402-9ed8-684d54caac53",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-ecoeff.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-402",
+      "model_id": "eb41bf4b-5284-5891-8a62-7f38b44e7211",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eref.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-403",
+      "model_id": "eb41bf4b-5284-5891-8a62-7f38b44e7211",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eref.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-404",
+      "model_id": "eb41bf4b-5284-5891-8a62-7f38b44e7211",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eref.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-405",
+      "model_id": "eb41bf4b-5284-5891-8a62-7f38b44e7211",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eref.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-406",
+      "model_id": "519ef259-c799-55fe-baac-c8c8208d4d13",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-einmvdr.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-407",
+      "model_id": "519ef259-c799-55fe-baac-c8c8208d4d13",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-einmvdr.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-408",
+      "model_id": "519ef259-c799-55fe-baac-c8c8208d4d13",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-einmvdr.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-409",
+      "model_id": "519ef259-c799-55fe-baac-c8c8208d4d13",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-einmvdr.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-410",
+      "model_id": "519ef259-c799-55fe-baac-c8c8208d4d13",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-einmvdr.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-411",
+      "model_id": "519ef259-c799-55fe-baac-c8c8208d4d13",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-einmvdr.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-412",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-413",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-414",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-415",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-416",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-417",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-418",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-419",
+      "model_id": "831c35b1-fdd9-5c66-853c-7c010b8a69e8",
+      "rationale": "Model anchor PA realizes_exchange_id for OP-PA-eresmvdr.",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e9586f97200f49db336952aa",
+      "model_id": "994b4fa6-cb7e-54f5-b3a5-1289c2187af6",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b30eccf4cba7206854bb878f",
+      "model_id": "994b4fa6-cb7e-54f5-b3a5-1289c2187af6",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-ftalk. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-482b5341b0955e2d4eabe8b4",
+      "model_id": "994b4fa6-cb7e-54f5-b3a5-1289c2187af6",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-ftalk. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-01d8d0245faf204f278f094e",
+      "model_id": "dbc39771-55e1-5e19-9fe0-c4eb78c17654",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a0fe9ef5cdf16578bac39962",
+      "model_id": "dbc39771-55e1-5e19-9fe0-c4eb78c17654",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-ffit. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-96bbe2454d8385be2fce8374",
+      "model_id": "9904ee2e-896d-5b88-8ede-2742b9fce0a0",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4610e489ec786ba2671f32e1",
+      "model_id": "9904ee2e-896d-5b88-8ede-2742b9fce0a0",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fchoose. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a7d27d98819ff6d1cc869653",
+      "model_id": "9904ee2e-896d-5b88-8ede-2742b9fce0a0",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-89f16c50c636a148a5b7ea6d",
+      "model_id": "9904ee2e-896d-5b88-8ede-2742b9fce0a0",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fchoose. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7559b33b10095b60b69f157a",
+      "model_id": "9904ee2e-896d-5b88-8ede-2742b9fce0a0",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fchoose. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7cae12b50421e2111dfb0cce",
+      "model_id": "9a463f32-89be-5e55-b192-a7137bcd52c8",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-6891460fd8bfed2dfba89c5a",
+      "model_id": "9a463f32-89be-5e55-b192-a7137bcd52c8",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fhear. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-de535dce34dedaa4eb7d0a35",
+      "model_id": "9a463f32-89be-5e55-b192-a7137bcd52c8",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fhear. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-1cf9b7db87a16767474eb423",
+      "model_id": "9a463f32-89be-5e55-b192-a7137bcd52c8",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-47436746b722163446b29116",
+      "model_id": "9a463f32-89be-5e55-b192-a7137bcd52c8",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fhear. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-280e36df1a071995981e600b",
+      "model_id": "9a463f32-89be-5e55-b192-a7137bcd52c8",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fhear. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ab0a03f149d43b8ffcd7730c",
+      "model_id": "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcapture. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-162b0a72cd014f9edff6bfc0",
+      "model_id": "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcapture. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-31207d70c28c099c179a989b",
+      "model_id": "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcapture. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9b7bfba788bd635812c0b8b8",
+      "model_id": "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcapture. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-02b4d24f1b2576de4f93614e",
+      "model_id": "43d8db13-c5a0-5f1f-99ac-81c25cc2dd4a",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fselect. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b037eed4287941871a959bec",
+      "model_id": "43d8db13-c5a0-5f1f-99ac-81c25cc2dd4a",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fselect. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-298c8c5344e653442110884a",
+      "model_id": "43d8db13-c5a0-5f1f-99ac-81c25cc2dd4a",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fselect. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-eeff6455728c8cbe365e44fb",
+      "model_id": "43d8db13-c5a0-5f1f-99ac-81c25cc2dd4a",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fselect. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-59e54949d50b1458e738af54",
+      "model_id": "43d8db13-c5a0-5f1f-99ac-81c25cc2dd4a",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fselect. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cacfc35e50f75f9f8f718d09",
+      "model_id": "43d8db13-c5a0-5f1f-99ac-81c25cc2dd4a",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fselect. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-71e1a783e0ef83e83b755e3b",
+      "model_id": "52ed2901-cc51-5b89-a187-2a3440501562",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-froute. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8a5e1417ae9cb77cffe008b7",
+      "model_id": "52ed2901-cc51-5b89-a187-2a3440501562",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-froute. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-00ddd7bd0a1416054f09e830",
+      "model_id": "52ed2901-cc51-5b89-a187-2a3440501562",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-froute. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-6affa9b5e3db04916b5a26e4",
+      "model_id": "52ed2901-cc51-5b89-a187-2a3440501562",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-froute. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a57570310f2acf0025e1ec7e",
+      "model_id": "52ed2901-cc51-5b89-a187-2a3440501562",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-froute. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-076d70697d1b238b9455e1c0",
+      "model_id": "52ed2901-cc51-5b89-a187-2a3440501562",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-froute. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-bf79607b139647178eadef8e",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-345f9e0cd0e855a774084325",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-05c49b3197ad04e88c7d52cf",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-be86403f3593482f49d78e91",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ec10a5d57a606fa377290b4f",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-26bc5717bb2d7d34690ea08a",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8407d6a44edfafa13b5ca621",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-604b2f2dc2359b881e34efbc",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d6e7fafd16ff81f5c73e7dab",
+      "model_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fmvdr. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7838f8441771b825e035ea2e",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-32c518c7179a05f2ae5c2b72",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-0f6f128ad925144cd2ab0152",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2388edffd7731f5631db60a2",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-066b723c079cb5260fd0c7e6",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9849f861acf147a0a370714c",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-6f7eadf79470d7bc8a7f2b61",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-1da5cc1d3d29ee8d3e873925",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-EXT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-22aa4b636d19315163f6f0ff",
+      "model_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fdnn. Review before refinement.",
+      "record_id": "REQ-EXT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d78f7cd4bbbe1b4b2bc2d7d5",
+      "model_id": "00e8bb7d-574b-5d28-a503-237be459e699",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcheck. Review before refinement.",
+      "record_id": "REQ-VOICE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2d9cfaa3d51d5a0f41fe9cb3",
+      "model_id": "00e8bb7d-574b-5d28-a503-237be459e699",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcheck. Review before refinement.",
+      "record_id": "REQ-VOICE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-65158d77b355b9ceea0196cc",
+      "model_id": "00e8bb7d-574b-5d28-a503-237be459e699",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcheck. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a382653399d108e9fc99b666",
+      "model_id": "00e8bb7d-574b-5d28-a503-237be459e699",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcheck. Review before refinement.",
+      "record_id": "REQ-MODE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a525c257f845b48248623615",
+      "model_id": "00e8bb7d-574b-5d28-a503-237be459e699",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcheck. Review before refinement.",
+      "record_id": "REQ-MODE-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-0c043b3f438f28cc03e8e8cd",
+      "model_id": "00e8bb7d-574b-5d28-a503-237be459e699",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fcheck. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4fdb691b6e246bd429d0507e",
+      "model_id": "9721739d-9cba-57ab-a422-8982c4aeaada",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fprofile. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-77aa158f362fdaf2132d3c94",
+      "model_id": "9721739d-9cba-57ab-a422-8982c4aeaada",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fprofile. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e9b65c6bb768a195797e55fb",
+      "model_id": "9721739d-9cba-57ab-a422-8982c4aeaada",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fprofile. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ce2776276978b9a44157b9a1",
+      "model_id": "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fgain. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f85b860f732a0aadec23b6ec",
+      "model_id": "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fgain. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-485df5067f7f59c79fa5b30d",
+      "model_id": "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fgain. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2dd34cdb850df51a094b76ba",
+      "model_id": "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fgain. Review before refinement.",
+      "record_id": "REQ-RES-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cc4911035de3b60db90b043d",
+      "model_id": "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-flimit. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-61e2a8d5dc1693a2b75b1a0e",
+      "model_id": "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-flimit. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-1dd730b698ad6be432c8c0f1",
+      "model_id": "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-flimit. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a3db41ad9a8ac26f0cf284e0",
+      "model_id": "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-flimit. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e5625e55e1ed421ba088513b",
+      "model_id": "f9ad3925-0347-5adf-a5a5-35166c623352",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fout. Review before refinement.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-21807eb98d4f9172356228f5",
+      "model_id": "f9ad3925-0347-5adf-a5a5-35166c623352",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fout. Review before refinement.",
+      "record_id": "REQ-FIT-02",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b7c73082c25096b4a9f7f150",
+      "model_id": "f9ad3925-0347-5adf-a5a5-35166c623352",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fout. Review before refinement.",
+      "record_id": "REQ-SAFE-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9f2dbfb8e626c598ca25d4e0",
+      "model_id": "f9ad3925-0347-5adf-a5a5-35166c623352",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fout. Review before refinement.",
+      "record_id": "REQ-TIME-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-56be701414de1d63d645cf24",
+      "model_id": "f9ad3925-0347-5adf-a5a5-35166c623352",
+      "rationale": "Candidate function from PROP-HA-PA / OP-PA-fout. Review before refinement.",
+      "record_id": "REQ-ENG-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-37bc38b0d472fa89f32c5e25",
+      "model_id": "ee8b003b-2c63-5580-ad19-56082faa943b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9ee0dfbc0badf11a851d54d3",
+      "model_id": "ee8b003b-2c63-5580-ad19-56082faa943b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3d32b8a765c4466aa371fe3b",
+      "model_id": "ee8b003b-2c63-5580-ad19-56082faa943b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cfbf68287488d217b7e5037a",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-342c7410964614df1602290f",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f6ff41d996969d3a47925b20",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8067c009d60e57cf5fc89986",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-48b8e3d43910969e1b1da599",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f3b5eaebe2c0b7e56d0a837b",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f6a483ee5a6001966d45565e",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d57e3275f758a2dd00379f7a",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-31bff0f6303a20f9619f09c0",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-24e334d3248b05a7036fa3a1",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e26017289439b98e157989cc",
+      "model_id": "8f8db9c8-dd69-5df8-b840-45923c42339e",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a420f23677a3e1d5d8029425",
+      "model_id": "2385a187-c8d9-5fe9-95f1-1d18d991fd05",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b51f6a9d64927ce3222b8f8b",
+      "model_id": "2385a187-c8d9-5fe9-95f1-1d18d991fd05",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7ddafd5e21e4ee392a42cf31",
+      "model_id": "e885be51-cf92-53ab-9819-413befeb54ec",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cf38f0efe5c658cfdffe6389",
+      "model_id": "e885be51-cf92-53ab-9819-413befeb54ec",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b6df0847d840905fc00f76c4",
+      "model_id": "e885be51-cf92-53ab-9819-413befeb54ec",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4573fd8edfe4efc02f2f8e11",
+      "model_id": "e885be51-cf92-53ab-9819-413befeb54ec",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b4418e894e7f8ae090381d62",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7d2b6fb3c33ee8dfec1eec50",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5ee6d09458f6f56afc0c10e9",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-49f691bf7e3e765b50ffe6c7",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-abc76c089d874a70b16f0eda",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-922e199a41d52982482d7828",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-df6c695431204696cafe1502",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-da54ff1c7db1bcfa6710b47e",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-38800a9b1f88ea4bf67fdca8",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a5c07ae8b7d30a3099fb2232",
+      "model_id": "21f6ff30-74be-5021-9dc9-7c984275cfff",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f126ea96ef9dde9d64b57afb",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-068ae31ae384861fc1364d0e",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-648bd49764a96e04b269c849",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2a702805237fb75969bb6992",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7b3138dd88a7b09431fa70cc",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3c429261173616d0c4da022c",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-28eb152ab316778089b9b083",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-091f086451a8eb8adae3f3ee",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-064e56b679b0ca44a35f9eb6",
+      "model_id": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3266134e25cae389e0842df9",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d86556b2d0b5e0d19bc7f655",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-61323da2c5cc4bfa507a9589",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-c3c0ccb55aa66ac17388eb34",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-be95987c08b814471c3d30d7",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-1b0b5c42cf9725392e5ae2ba",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-50d836a09cf2b6d72d2ed02b",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8a9908675ed9056eb7b8c356",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2f0f18a2384001529c7f64b5",
+      "model_id": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-fb2f2d21a3bb6c959aad438a",
+      "model_id": "ee5fcd99-7495-5eba-a209-2b4900267f47",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-56a60a7455ace83c05e90b1e",
+      "model_id": "ee5fcd99-7495-5eba-a209-2b4900267f47",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-92fa69373849a87676c8a9f2",
+      "model_id": "ee5fcd99-7495-5eba-a209-2b4900267f47",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-68b61368abafd00f463810ec",
+      "model_id": "ee5fcd99-7495-5eba-a209-2b4900267f47",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-cf5d77d51ed02c72fb64123a",
+      "model_id": "ee5fcd99-7495-5eba-a209-2b4900267f47",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-096d14a5e6e818e5bdca853e",
+      "model_id": "2f0c0431-8f5c-5e5f-a130-ba6f63e00c62",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8c134254a4b4ded0969dd2cc",
+      "model_id": "2f0c0431-8f5c-5e5f-a130-ba6f63e00c62",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-680848c213522087ed5e37d7",
+      "model_id": "2f0c0431-8f5c-5e5f-a130-ba6f63e00c62",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3646db4de63cac75c1e7756b",
+      "model_id": "2f0c0431-8f5c-5e5f-a130-ba6f63e00c62",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5ef33c0f1ab8d06ae8daec49",
+      "model_id": "2f0c0431-8f5c-5e5f-a130-ba6f63e00c62",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-87ee380bdeef520ff7a521da",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5233b8763c3beb9eae5c58b0",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-735226c7a70a3e97a26c57ae",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3588bd8ec4dbfa8f7d15ec14",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-94fd3e57eb19361bba37d607",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ffe34188a9ec76240ab08cb8",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2a4ba55d2dc842f45aeaf164",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-30231af06a240e318b627db7",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e467745f49656dbab3c81ef2",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4b77ffd726111a10bf6da0b2",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9c30e81d61017190294f48d6",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-fb8f34a17044bbd4f11f3fe5",
+      "model_id": "acf339f4-dd72-5908-a6f1-9b70e5365076",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f597b145083c5df673c78823",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-66127a799463ec1492a40322",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5e91588c35bfc27cfb1bc4db",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-67421c558a2411f75b991b4e",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-77ee5eb47deab889998360a1",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-32ca36e132dec6e9b617d75a",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-72f7a33a006e971ae144f2cd",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-5a28e326fba39be41a5c57f9",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7e640f4fdaf7fc369115ae23",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4f6457e4596ce040b9b100fa",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7fe674d1bfd46df04c60cd3a",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-74a92bb635e3377ca6957925",
+      "model_id": "99920ecc-fd3c-5707-b91a-d5b7877462db",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-453d585d758327cee37ce8bb",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-26e36a3b107a8965d6fbfdce",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7a3507b5bbc3a9a07cd32a33",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-026d0ecd5b2a46f3760972e0",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-1c5e2adc711b0760c5fc984e",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e4cf90e404b6939e6a4ddbb2",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7de091db237d03b1b4332e3d",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b9073c8bcaaf0e3c08cfff0b",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3cf038f7b2d845060d7dc40f",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b7f094bec8fa615f87cd5536",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-faa95fc9c23e60c8a1a47c4a",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-194fbf345bb4e7b463136afd",
+      "model_id": "bd0d6f2c-eb8c-574b-86d2-76acbda569b8",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-3f8e5fe22f3f95595a7b025c",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-4be33674fc0d65b7f5ca7a24",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-d5e472bca53fdf76b4aaacc6",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-97ebf7463d273142786965aa",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a0e70573519cfd2e3a422d6f",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f8fa63b6ebbb65c99aa56fdc",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-9c80bfae83c10801f5c21730",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-941881741852b96edcacdc1b",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7ad2fc8aa900a76eb41435b8",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-b612c9ba49236114b4a2f5b0",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-ENG-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-bd50810e86f27510a6d42c1e",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-daf6660ec1afc7d15de4859d",
+      "model_id": "2d37a4fa-2ac8-5121-8a07-7ed00d9c1880",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-EXT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-8835acb5f69a004e5eb7232b",
+      "model_id": "2efcb5cd-2e54-50fa-9bff-b285bdf46bfb",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-2f1d20558af97473f25cfa3f",
+      "model_id": "2efcb5cd-2e54-50fa-9bff-b285bdf46bfb",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-VOICE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-c600c7b908512134be3ee865",
+      "model_id": "2efcb5cd-2e54-50fa-9bff-b285bdf46bfb",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7a28bdc78c8dc3f3fb47c14a",
+      "model_id": "2efcb5cd-2e54-50fa-9bff-b285bdf46bfb",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-135935e6d35c7f7d60288310",
+      "model_id": "1bbc668a-cf4a-5c03-9e86-2ef280e93d67",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-f53410eaf991cbdf2f4c04ea",
+      "model_id": "1bbc668a-cf4a-5c03-9e86-2ef280e93d67",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-MODE-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-e20a6f44b578fea774438592",
+      "model_id": "1bbc668a-cf4a-5c03-9e86-2ef280e93d67",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-7b965ed4fe378ed561609647",
+      "model_id": "1bbc668a-cf4a-5c03-9e86-2ef280e93d67",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-RES-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-ef657256e40aeeda5f28fa09",
+      "model_id": "9f895c73-64a4-53e5-96a9-13898823562d",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-82f02dc0a10c91d595655958",
+      "model_id": "9f895c73-64a4-53e5-96a9-13898823562d",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-FIT-02",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-a2fedc15c1acd671ad637373",
+      "model_id": "9f895c73-64a4-53e5-96a9-13898823562d",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-SAFE-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-86c710960337580bf1b7a2fe",
+      "model_id": "9f895c73-64a4-53e5-96a9-13898823562d",
+      "rationale": "Candidate physical allocation or interface from PROP-HA-PA",
+      "record_id": "REQ-TIME-01",
+      "relation": "placement",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-610",
+      "model_id": "85c44038-9141-5037-a0cc-a3c6a2421140",
+      "rationale": "Acoustic Front End logical component anchor for CR-001 Alt C.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-611",
+      "model_id": "e885be51-cf92-53ab-9819-413befeb54ec",
+      "rationale": "Dual-Mic ADC physical component anchor for CR-001 Alt C.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    },
+    {
+      "id": "LINK-HA-612",
+      "model_id": "62ef0ab8-4147-5fec-9c9a-30c268e8956d",
+      "rationale": "SA Acquire acoustic scene anchor for CR-001 Alt C.",
+      "record_id": "REQ-FIT-01",
+      "relation": "candidate_target",
+      "status": "draft"
+    }
+  ],
+  "needs": [
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-FIT",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The wearer needs personal hearing compensation matched to their audiogram.",
+      "status": "draft"
+    },
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-VOICE",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The wearer wants to follow conversations in competing background noise.",
+      "status": "draft"
+    },
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-TIME",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "Aided audio must remain synchronized with visual lip movement and natural voice perception.",
+      "status": "draft"
+    },
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-MODE",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform must support interchangeable classical (MVDR) and local neural (DNN) speech enhancement.",
+      "status": "draft"
+    },
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-SAFE",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The device must protect the wearer's hearing and maintain operation during software or configuration faults.",
+      "status": "draft"
+    },
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-RES",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "All processing must fit within miniature behind-the-ear DSP, NPU, SRAM, and bus envelopes.",
+      "status": "draft"
+    },
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-ENG",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "Battery runtime must sustain a full waking day under realistic listening mixes.",
+      "status": "draft"
+    },
+    {
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "NEED-EXT",
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "Engineering teams must add new enhancement providers without redesigning fitting or output limiting.",
+      "status": "draft"
+    }
+  ],
+  "requirements": [
+    {
+      "acceptance_criteria": [
+        "Acoustic lab test: sweep input levels and frequency bands against target gain curves across Everyday, MVDR, and DNN modes."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-FIT-01",
+      "need_ids": [
+        "NEED-FIT"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall apply validated multiband hearing compensation gain to every audio frame across all active modes.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Software contract test: inject corrupt fitting checksums and verify atomic retention of the prior valid profile.",
+        "Software contract test: boot without a valid fitting profile and verify output remains inhibited."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-FIT-02",
+      "need_ids": [
+        "NEED-FIT"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall reject corrupt fitting profiles, retain the previous valid profile atomically, and inhibit output when no valid profile is installed.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Software contract test: replay everyday mode frames and confirm enhancement bypass with personal compensation active."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-VOICE-01",
+      "need_ids": [
+        "NEED-VOICE"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall provide selectable speech-in-noise enhancement while preserving a low-power everyday bypass mode.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Hardware/acoustic test: verify dual-microphone channel alignment and sequence tagging across sample blocks."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-VOICE-02",
+      "need_ids": [
+        "NEED-VOICE"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall isolate acoustic capture from downstream processing while preserving dual-microphone phase and frame sequence IDs.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Hardware timing test: measure mic-to-receiver latency across Everyday (<= 5.0 ms), MVDR (<= 10.0 ms), and DNN (<= 10.0 ms)."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-TIME-01",
+      "need_ids": [
+        "NEED-TIME"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall bound end-to-end audio frame latency to <= 10.0 ms in enhancement modes and <= 5.0 ms in everyday bypass (illustrative targets).",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Software contract test: exercise MVDR and DNN modes independently and verify sequence ID alignment and safe mode transitions."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-MODE-01",
+      "need_ids": [
+        "NEED-MODE"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall admit at most one active speech enhancement provider per audio frame and align its output with the input frame sequence ID.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Software contract test: inject late, missing, stale, out-of-order, exception-raising, and non-finite provider frames; confirm reference fallback reaches compensation once."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-MODE-02",
+      "need_ids": [
+        "NEED-MODE"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall fall back deterministically to the matching reference audio frame when an active provider misses its deadline, throws an exception, or emits invalid samples.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Software contract test: inject excessive/invalid compensation output and verify hard output clamping and mute-on-fault."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-SAFE-01",
+      "need_ids": [
+        "NEED-SAFE"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall enforce configured acoustic output ceilings independently of optional speech enhancement providers.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Co-design / hardware profiling test: verify DSP, NPU, AFE, Receiver, and bus margins remain within declared capacities."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-RES-01",
+      "need_ids": [
+        "NEED-RES"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall keep deployed compute, SRAM, power, and interconnect bandwidth within hardware node capacities and engineering reserve margins (illustrative targets).",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Battery characterization test: measure average power across Everyday/MVDR/DNN listening profiles against >= 16 h target."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-ENG-01",
+      "need_ids": [
+        "NEED-ENG"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall achieve >= 16 hours estimated battery runtime under standardized listening mixes (illustrative target).",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Software contract test: register a third enhancement provider without editing fitting/output modules and pass the mode test suite."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-EXT-01",
+      "need_ids": [
+        "NEED-EXT"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall accept a compatible new enhancement provider through one versioned interface without modifying fitting, compensation, or output stages.",
+      "status": "draft"
+    },
+    {
+      "acceptance_criteria": [
+        "Software contract test: attempt to register incompatible version and over-budget providers and confirm admission rejection with clean rollback."
+      ],
+      "assumption_ids": [
+        "ASM-SCOPE"
+      ],
+      "id": "REQ-EXT-02",
+      "need_ids": [
+        "NEED-EXT"
+      ],
+      "source_ids": [
+        "SRC-HA"
+      ],
+      "statement": "The platform shall reject enhancement providers declaring incompatible interface versions or resource demands exceeding admitted platform budgets.",
+      "status": "draft"
+    }
+  ],
+  "schema_version": 1,
+  "sources": [
+    {
+      "excerpt": "Develop a modular digital hearing aid platform supporting personal frequency-dependent hearing compensation, selectable low-power everyday bypass listening, and pluggable speech-in-noise enhancement providers \u2014 including classical spatial beamforming (MVDR on DSP) and local neural speech masking (DNN on NPU) \u2014 with strict real-time frame latency (<= 10 ms), deterministic fallback on provider faults, bounded acoustic output safety limiting, and clean separation between fitting, enhancement, and hardware deployment.",
+      "id": "SRC-HA",
+      "kind": "document",
+      "locator": "hearing-aid/README.md#stakeholder-brief",
+      "status": "draft"
+    }
+  ]
+}

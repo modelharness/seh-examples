@@ -1,0 +1,65 @@
+{
+  "common": [
+    "e6a23585-5d9e-51c3-8c7d-c8315b243eaf",
+    "00e8bb7d-574b-5d28-a503-237be459e699",
+    "bfac7564-691a-5c07-aef8-e65ad50aa5bd",
+    "51c8b4e6-8fa8-55df-a659-a4a4672df3aa",
+    "f9ad3925-0347-5adf-a5a5-35166c623352"
+  ],
+  "dispatch": "52ed2901-cc51-5b89-a187-2a3440501562",
+  "evidence_digest": "91717f5217466c67339059da79895f520c35232b6562563ad310fdc4c4a18863",
+  "join": "00e8bb7d-574b-5d28-a503-237be459e699",
+  "model_digest": "2139d45547fb3d48033e518adc125dfed6fdb6129968757aa7db91aed7bebeca",
+  "products": [
+    {
+      "capabilities": [
+        "Spatial DSP"
+      ],
+      "default": "MVDR",
+      "id": "Essential",
+      "providers": [
+        "MVDR"
+      ]
+    },
+    {
+      "capabilities": [
+        "Local inference"
+      ],
+      "default": "DNN",
+      "id": "Neural",
+      "providers": [
+        "DNN"
+      ]
+    },
+    {
+      "capabilities": [
+        "Spatial DSP",
+        "Local inference"
+      ],
+      "default": "DNN",
+      "id": "Flex",
+      "providers": [
+        "MVDR",
+        "DNN"
+      ]
+    }
+  ],
+  "providers": {
+    "DNN": {
+      "component": "0b1a9b3b-3d35-5718-84da-e6a6e05fe74c",
+      "function": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "requires": [
+        "Local inference"
+      ]
+    },
+    "MVDR": {
+      "component": "19ad1f36-39a8-5c41-b723-7a33b04c0c5b",
+      "function": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "requires": [
+        "Spatial DSP"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "service": "b06903aa-4131-5d5c-8a4a-eefb41e9bad7"
+}

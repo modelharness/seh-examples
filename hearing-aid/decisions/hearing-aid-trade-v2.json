@@ -1,0 +1,155 @@
+{
+  "base_attributes": {
+    "Essential": {
+      "cost": 45.0
+    },
+    "Flex": {
+      "cost": 75.0
+    },
+    "Neural": {
+      "cost": 65.0
+    }
+  },
+  "basis": "Illustrative 12-option parametric v2 trade study (3 products x 2 battery cells x 2 SRAM tiers) under a standardized 60% enhanced / 40% Everyday listening mix.",
+  "budget_digest": "8104dd915949ec89045232d114b716ca0f44a6adaa21040cc1a10fb4336c17f1",
+  "mode_mix": {
+    "base_mode": "Everyday",
+    "enhanced_pct": 60
+  },
+  "profiles": {
+    "Affordability": {
+      "ceilings": {},
+      "floors": {},
+      "required_providers": [],
+      "weights": {
+        "cost": 55,
+        "latency_ms": 15,
+        "providers": 5,
+        "ram_kib": 10,
+        "runtime_h": 15
+      }
+    },
+    "Long listening": {
+      "ceilings": {},
+      "floors": {},
+      "required_providers": [],
+      "weights": {
+        "cost": 10,
+        "latency_ms": 15,
+        "providers": 5,
+        "ram_kib": 5,
+        "runtime_h": 65
+      }
+    },
+    "Neural access": {
+      "ceilings": {},
+      "floors": {},
+      "required_providers": [
+        "DNN"
+      ],
+      "weights": {
+        "cost": 35,
+        "latency_ms": 20,
+        "providers": 5,
+        "ram_kib": 15,
+        "runtime_h": 25
+      }
+    },
+    "Provider choice": {
+      "ceilings": {},
+      "floors": {},
+      "required_providers": [],
+      "weights": {
+        "cost": 15,
+        "latency_ms": 5,
+        "providers": 60,
+        "ram_kib": 5,
+        "runtime_h": 15
+      }
+    }
+  },
+  "schema_version": 2,
+  "score_criteria": {
+    "cost": {
+      "bounds": [
+        40,
+        100
+      ],
+      "direction": "min",
+      "label": "Unit cost (pts)",
+      "source": "attribute:cost"
+    },
+    "latency_ms": {
+      "bounds": [
+        3,
+        10
+      ],
+      "direction": "min",
+      "label": "Latency (ms)",
+      "source": "metric:latency_ms"
+    },
+    "providers": {
+      "bounds": [
+        1,
+        2
+      ],
+      "direction": "max",
+      "label": "Providers",
+      "source": "product:provider_count"
+    },
+    "ram_kib": {
+      "bounds": [
+        256,
+        1024
+      ],
+      "direction": "min",
+      "label": "RAM (KiB)",
+      "source": "metric:ram_kib"
+    },
+    "runtime_h": {
+      "bounds": [
+        16,
+        30
+      ],
+      "direction": "max",
+      "label": "Runtime (h)",
+      "source": "metric:runtime_h"
+    }
+  },
+  "upgrade_axes": [
+    {
+      "id": "energy",
+      "label": "Battery cell",
+      "options": [
+        {
+          "deltas": {},
+          "id": "Base cell"
+        },
+        {
+          "deltas": {
+            "attributes.cost": 9.0,
+            "fields.usable_mwh": 16.0
+          },
+          "id": "Larger cell"
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "label": "SRAM tier",
+      "options": [
+        {
+          "deltas": {},
+          "id": "Base RAM"
+        },
+        {
+          "deltas": {
+            "attributes.cost": 5.0,
+            "limits.ram_kib": 256.0
+          },
+          "id": "Extra RAM"
+        }
+      ]
+    }
+  ]
+}

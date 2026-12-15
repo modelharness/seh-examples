@@ -1,0 +1,86 @@
+{
+  "affected_ids": [
+    "105d39ce-f788-42bf-a90e-1c383b18a679",
+    "62ef0ab8-4147-5fec-9c9a-30c268e8956d",
+    "85c44038-9141-5037-a0cc-a3c6a2421140",
+    "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+    "e885be51-cf92-53ab-9819-413befeb54ec"
+  ],
+  "base_digest": "2139d45547fb3d48033e518adc125dfed6fdb6129968757aa7db91aed7bebeca",
+  "evidence_digest": "91717f5217466c67339059da79895f520c35232b6562563ad310fdc4c4a18863",
+  "expected_checks": [
+    "100/100 lint AND 0 co-design errors (8.5/10.0 ms DNN latency, 1.5 ms slack)"
+  ],
+  "id": "PROP-CR001-C-AFE-ASSISTED",
+  "operations": [
+    {
+      "action": "add_function",
+      "description": "Hardware-assisted adaptive feedback cancellation inside Acoustic Front End.",
+      "id": "OP-AFC-LA",
+      "name": "Cancel acoustic feedback",
+      "parent_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1"
+    },
+    {
+      "action": "allocate_function",
+      "component_id": "85c44038-9141-5037-a0cc-a3c6a2421140",
+      "function_id": "@OP-AFC-LA",
+      "id": "OP-AFC-LA-ALLOC"
+    },
+    {
+      "action": "add_realization",
+      "id": "OP-AFC-LA-REAL",
+      "realized_id": "62ef0ab8-4147-5fec-9c9a-30c268e8956d",
+      "realizing_id": "@OP-AFC-LA"
+    },
+    {
+      "action": "add_function",
+      "description": "Dedicated fixed-function adaptive FIR feedback filter inside Acoustic Front-End ASIC.",
+      "id": "OP-AFC-PA",
+      "name": "Run ASIC feedback filter",
+      "parent_id": "105d39ce-f788-42bf-a90e-1c383b18a679"
+    },
+    {
+      "action": "allocate_function",
+      "component_id": "e885be51-cf92-53ab-9819-413befeb54ec",
+      "function_id": "@OP-AFC-PA",
+      "id": "OP-AFC-PA-ALLOC"
+    },
+    {
+      "action": "add_realization",
+      "id": "OP-AFC-PA-REAL",
+      "realized_id": "@OP-AFC-LA",
+      "realizing_id": "@OP-AFC-PA"
+    }
+  ],
+  "rationale": "CR-001 Alt C: hardware-assisted adaptive feedback filter in Acoustic Front-End ASIC. Preserves 100/100 lint AND keeps all 4 nodes and 3 real-time audio chains within limits.",
+  "requirement_ids": [
+    "REQ-FIT-01",
+    "REQ-TIME-01",
+    "REQ-RES-01"
+  ],
+  "review_required": true,
+  "schema_version": 1,
+  "status": "draft",
+  "operation_requirements": {
+    "OP-AFC-LA": [
+      "REQ-FIT-01"
+    ],
+    "OP-AFC-LA-ALLOC": [
+      "REQ-FIT-01"
+    ],
+    "OP-AFC-LA-REAL": [
+      "REQ-FIT-01"
+    ],
+    "OP-AFC-PA": [
+      "REQ-FIT-01",
+      "REQ-TIME-01",
+      "REQ-RES-01"
+    ],
+    "OP-AFC-PA-ALLOC": [
+      "REQ-RES-01"
+    ],
+    "OP-AFC-PA-REAL": [
+      "REQ-FIT-01"
+    ]
+  }
+}

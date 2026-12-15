@@ -1,0 +1,42 @@
+name: Showcase CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install pinned SEH release and test tools
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Static lint check (ruff)
+        run: python -m ruff check hearing-aid tests
+      - name: Run Hearing Aid showcase quality, co-design & CR-001 gates
+        run: |
+          python -m seh inspect --project-root hearing-aid
+          python -m seh lint --project-root hearing-aid --records needs/hearing-aid.json --fail-on error --min-score 100
+          python -m seh codesign --project-root hearing-aid --study decisions/hearing-aid-resources.json --fail-on error
+          python -m seh compare-alternatives --project-root hearing-aid --records needs/hearing-aid.json --proposal alt-a=proposals/cr001-alt-a-unallocated.json --proposal alt-b=proposals/cr001-alt-b-dsp-software.json --proposal alt-c=proposals/cr001-alt-c-afe-assisted.json
+      - name: Run full end-to-end showcase walkthrough
+        run: python hearing-aid/scripts/run_demo.py --output work/ci-demo
+      - name: Run pytest regression suite
+        run: python -m pytest -q

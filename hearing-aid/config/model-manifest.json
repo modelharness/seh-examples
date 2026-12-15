@@ -1,0 +1,26 @@
+{
+  "capella_version": "7.1.0",
+  "files": [
+    {
+      "path": "model/Hearing Aid Product Family/.project",
+      "sha256": "cec956082a3a1cb0d10cc6847431b4bebc6579651ae532bf0fd86635ce3a85a0"
+    },
+    {
+      "path": "model/Hearing Aid Product Family/.settings/org.eclipse.core.resources.prefs",
+      "sha256": "1a5b17d8a429f89e30d0d5fc6e12e81d37ea8f6f3f4a206383f4af8564292ac0"
+    },
+    {
+      "path": "model/Hearing Aid Product Family/Hearing Aid Product Family.afm",
+      "sha256": "5e322129c9e0ce988e80473a66be0e7998ac037ecf8915a784be7b67073e8de5"
+    },
+    {
+      "path": "model/Hearing Aid Product Family/Hearing Aid Product Family.aird",
+      "sha256": "0aab24a22706dd04eb67d15c91dab4a797ccc4e2ecf2c18491f6fa669c9e8391"
+    },
+    {
+      "path": "model/Hearing Aid Product Family/Hearing Aid Product Family.capella",
+      "sha256": "38709c80944ca1f69d641e50352bb26d169f56f3f6f3616f1dbbc440176b7e5d"
+    }
+  ],
+  "project": "Hearing Aid Product Family"
+}

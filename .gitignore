@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+hearing-aid/work/
+hearing-aid/reports/
+hearing-aid/runs/
+reports/
+work/
+dist/

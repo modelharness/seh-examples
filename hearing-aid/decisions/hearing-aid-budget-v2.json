@@ -1,0 +1,204 @@
+{
+  "basis": "Illustrative schema v2 parametric budget study for the Hearing Aid Product Family (Essential, Neural, Flex). Separates resident RAM (firmware + model weights) from active mode compute/scratch/power (at most one enhancement provider active per frame). Mode latencies (3.0 / 5.0 / 8.0 ms) match the Capella PA co-design chains exactly.",
+  "family_digest": "7475da0148c42ce4a8f8e88bd77b4cb600aa8e14a0b58a0d3f28239798959c2a",
+  "model": {
+    "metrics": {
+      "compute_mmac_s": {
+        "direction": "min",
+        "formula": {
+          "kind": "mode_max",
+          "mode_field": "compute_mmac_s"
+        },
+        "label": "Peak active compute",
+        "positive_limit": true,
+        "unit": "MMAC/s"
+      },
+      "latency_ms": {
+        "direction": "min",
+        "formula": {
+          "kind": "mode_max",
+          "mode_field": "latency_ms"
+        },
+        "label": "Peak frame latency",
+        "positive_limit": true,
+        "unit": "ms"
+      },
+      "power_mw": {
+        "direction": "min",
+        "formula": {
+          "kind": "mode_max",
+          "mode_field": "power_mw"
+        },
+        "label": "Peak mode power",
+        "positive_limit": true,
+        "unit": "mW"
+      },
+      "ram_kib": {
+        "direction": "min",
+        "formula": {
+          "kind": "product_plus_mode_max",
+          "mode_field": "scratch_kib",
+          "product_field": "resident_kib"
+        },
+        "label": "Peak RAM (resident+scratch)",
+        "positive_limit": true,
+        "unit": "KiB"
+      },
+      "runtime_h": {
+        "direction": "max",
+        "formula": {
+          "kind": "ratio_product_to_weighted_mean",
+          "mode_field": "power_mw",
+          "product_field": "usable_mwh"
+        },
+        "label": "Battery runtime",
+        "positive_limit": true,
+        "unit": "h"
+      }
+    },
+    "mode_fields": {
+      "compute_mmac_s": {
+        "label": "Active compute",
+        "positive": false,
+        "required": false,
+        "unit": "MMAC/s"
+      },
+      "latency_ms": {
+        "label": "Frame latency",
+        "positive": false,
+        "required": false,
+        "unit": "ms"
+      },
+      "power_mw": {
+        "label": "Mode power",
+        "positive": true,
+        "required": false,
+        "unit": "mW"
+      },
+      "scratch_kib": {
+        "label": "Scratch RAM",
+        "positive": false,
+        "required": false,
+        "unit": "KiB"
+      },
+      "share_pct": {
+        "label": "Daily share",
+        "positive": false,
+        "required": true,
+        "unit": "%"
+      }
+    },
+    "name": "hearing_aid_parametric_v2",
+    "product_fields": {
+      "resident_kib": {
+        "label": "Resident RAM",
+        "positive": false,
+        "unit": "KiB"
+      },
+      "usable_mwh": {
+        "label": "Usable energy",
+        "positive": true,
+        "unit": "mWh"
+      }
+    },
+    "weight_field": "share_pct",
+    "weight_total": 100
+  },
+  "products": {
+    "Essential": {
+      "fields": {
+        "resident_kib": 224.0,
+        "usable_mwh": 64.0
+      },
+      "limits": {
+        "compute_mmac_s": 80.0,
+        "latency_ms": 10.0,
+        "power_mw": 4.0,
+        "ram_kib": 384.0,
+        "runtime_h": 16.0
+      },
+      "modes": {
+        "Everyday": {
+          "compute_mmac_s": 22.0,
+          "latency_ms": 3.0,
+          "power_mw": 2.0,
+          "scratch_kib": 32.0,
+          "share_pct": 40
+        },
+        "MVDR": {
+          "compute_mmac_s": 68.0,
+          "latency_ms": 5.0,
+          "power_mw": 3.2,
+          "scratch_kib": 96.0,
+          "share_pct": 60
+        }
+      }
+    },
+    "Flex": {
+      "fields": {
+        "resident_kib": 608.0,
+        "usable_mwh": 64.0
+      },
+      "limits": {
+        "compute_mmac_s": 220.0,
+        "latency_ms": 10.0,
+        "power_mw": 7.0,
+        "ram_kib": 768.0,
+        "runtime_h": 16.0
+      },
+      "modes": {
+        "DNN": {
+          "compute_mmac_s": 190.0,
+          "latency_ms": 8.0,
+          "power_mw": 6.0,
+          "scratch_kib": 256.0,
+          "share_pct": 30
+        },
+        "Everyday": {
+          "compute_mmac_s": 22.0,
+          "latency_ms": 3.0,
+          "power_mw": 2.0,
+          "scratch_kib": 32.0,
+          "share_pct": 40
+        },
+        "MVDR": {
+          "compute_mmac_s": 68.0,
+          "latency_ms": 5.0,
+          "power_mw": 3.2,
+          "scratch_kib": 96.0,
+          "share_pct": 30
+        }
+      }
+    },
+    "Neural": {
+      "fields": {
+        "resident_kib": 512.0,
+        "usable_mwh": 64.0
+      },
+      "limits": {
+        "compute_mmac_s": 220.0,
+        "latency_ms": 10.0,
+        "power_mw": 7.0,
+        "ram_kib": 768.0,
+        "runtime_h": 16.0
+      },
+      "modes": {
+        "DNN": {
+          "compute_mmac_s": 190.0,
+          "latency_ms": 8.0,
+          "power_mw": 6.0,
+          "scratch_kib": 256.0,
+          "share_pct": 60
+        },
+        "Everyday": {
+          "compute_mmac_s": 22.0,
+          "latency_ms": 3.0,
+          "power_mw": 2.0,
+          "scratch_kib": 32.0,
+          "share_pct": 40
+        }
+      }
+    }
+  },
+  "schema_version": 2
+}

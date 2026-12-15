@@ -1,0 +1,27 @@
+{
+  "affected_ids": [
+    "98b79e49-c14f-4d87-ae36-08eaf0be94b1"
+  ],
+  "base_digest": "2139d45547fb3d48033e518adc125dfed6fdb6129968757aa7db91aed7bebeca",
+  "evidence_digest": "91717f5217466c67339059da79895f520c35232b6562563ad310fdc4c4a18863",
+  "expected_checks": [
+    "Demonstrates seh lint catching missing allocation (ARC-001) and realizations (ARC-004/005)"
+  ],
+  "id": "PROP-CR001-A-UNALLOCATED",
+  "operations": [
+    {
+      "action": "add_function",
+      "description": "Draft unallocated acoustic feedback canceller.",
+      "id": "OP-AFC-01",
+      "name": "Cancel acoustic feedback",
+      "parent_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1"
+    }
+  ],
+  "rationale": "CR-001 Alt A: quick unallocated draft before assigning component ownership or physical realization.",
+  "requirement_ids": [
+    "REQ-FIT-01"
+  ],
+  "review_required": true,
+  "schema_version": 1,
+  "status": "draft"
+}

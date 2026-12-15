@@ -1,0 +1,86 @@
+{
+  "affected_ids": [
+    "105d39ce-f788-42bf-a90e-1c383b18a679",
+    "98b79e49-c14f-4d87-ae36-08eaf0be94b1",
+    "eccbe57b-9f55-557a-9e5e-3710f45f67a0",
+    "ee5fcd99-7495-5eba-a209-2b4900267f47",
+    "f6c4100c-bb89-5727-bb28-2cce5f241344"
+  ],
+  "base_digest": "2139d45547fb3d48033e518adc125dfed6fdb6129968757aa7db91aed7bebeca",
+  "evidence_digest": "91717f5217466c67339059da79895f520c35232b6562563ad310fdc4c4a18863",
+  "expected_checks": [
+    "Structurally valid (100/100 lint) yet fails quantitative co-design margins (CD-001, CD-003)"
+  ],
+  "id": "PROP-CR001-B-DSP-SOFTWARE",
+  "operations": [
+    {
+      "action": "add_function",
+      "description": "Software adaptive LMS acoustic feedback cancellation inside Personal Compensation.",
+      "id": "OP-AFC-LA",
+      "name": "Cancel acoustic feedback",
+      "parent_id": "98b79e49-c14f-4d87-ae36-08eaf0be94b1"
+    },
+    {
+      "action": "allocate_function",
+      "component_id": "f6c4100c-bb89-5727-bb28-2cce5f241344",
+      "function_id": "@OP-AFC-LA",
+      "id": "OP-AFC-LA-ALLOC"
+    },
+    {
+      "action": "add_realization",
+      "id": "OP-AFC-LA-REAL",
+      "realized_id": "eccbe57b-9f55-557a-9e5e-3710f45f67a0",
+      "realizing_id": "@OP-AFC-LA"
+    },
+    {
+      "action": "add_function",
+      "description": "Full-rate adaptive LMS feedback cancellation filter executing in software on Audio DSP.",
+      "id": "OP-AFC-PA",
+      "name": "Run DSP feedback filter",
+      "parent_id": "105d39ce-f788-42bf-a90e-1c383b18a679"
+    },
+    {
+      "action": "allocate_function",
+      "component_id": "ee5fcd99-7495-5eba-a209-2b4900267f47",
+      "function_id": "@OP-AFC-PA",
+      "id": "OP-AFC-PA-ALLOC"
+    },
+    {
+      "action": "add_realization",
+      "id": "OP-AFC-PA-REAL",
+      "realized_id": "@OP-AFC-LA",
+      "realizing_id": "@OP-AFC-PA"
+    }
+  ],
+  "rationale": "CR-001 Alt B: pure-software LMS feedback canceller on Audio DSP. Structurally clean (100/100 lint), but exceeds Audio DSP compute capacity and 10 ms DNN deadline.",
+  "requirement_ids": [
+    "REQ-FIT-01",
+    "REQ-TIME-01",
+    "REQ-RES-01"
+  ],
+  "review_required": true,
+  "schema_version": 1,
+  "status": "draft",
+  "operation_requirements": {
+    "OP-AFC-LA": [
+      "REQ-FIT-01"
+    ],
+    "OP-AFC-LA-ALLOC": [
+      "REQ-FIT-01"
+    ],
+    "OP-AFC-LA-REAL": [
+      "REQ-FIT-01"
+    ],
+    "OP-AFC-PA": [
+      "REQ-FIT-01",
+      "REQ-TIME-01",
+      "REQ-RES-01"
+    ],
+    "OP-AFC-PA-ALLOC": [
+      "REQ-RES-01"
+    ],
+    "OP-AFC-PA-REAL": [
+      "REQ-FIT-01"
+    ]
+  }
+}
