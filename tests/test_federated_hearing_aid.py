@@ -52,11 +52,12 @@ def _render_dom_headless(browser: str, html_path: Path, fragment: str, tmp_path:
         [browser, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={ud}", "--dump-dom", uri],
         check=False,
         capture_output=True,
-        text=True,
         timeout=30,
     )
-    assert res.returncode == 0, f"Headless browser render failed: {res.stderr}"
-    return res.stdout
+    stderr_text = res.stderr.decode("utf-8", errors="replace") if res.stderr else ""
+    assert res.returncode == 0, f"Headless browser render failed (rc={res.returncode}): {stderr_text}"
+    assert res.stdout is not None and len(res.stdout) > 0, f"Empty browser stdout; stderr={stderr_text}"
+    return res.stdout.decode("utf-8")
 
 
 def test_federated_hearing_aid_six_case_audited_loop_comparison_and_browser(tmp_path: Path) -> None:
@@ -165,18 +166,20 @@ def test_federated_hearing_aid_six_case_audited_loop_comparison_and_browser(tmp_
     assert cmp["variant_eligibility_under_slower"]["Neural"]["eligible"] is False
     excluded_ids = {c["candidate_id"] for c in cmp["candidate_ranking"]["excluded_from_passing_ranking"]}
     passing_ids = {c["candidate_id"] for c in cmp["candidate_ranking"]["passing_ranked"]}
-    assert excluded_ids == {"missing_dnn_contribution", "incompatible_pcm"}
+    failing_ids = {c["candidate_id"] for c in cmp["candidate_ranking"]["failing_candidates"]}
+    assert excluded_ids == {"missing_dnn_contribution", "incompatible_pcm", "boundary_dnn_6p0ms"}
+    assert passing_ids == {"baseline_dnn_4p0ms", "restored_dnn_4p0ms"}
+    assert failing_ids == {"slower_dnn_6p5ms"}
     assert not (passing_ids & excluded_ids)
-    assert "slower_dnn_6p5ms" not in passing_ids
 
     # Verify review-bundle.json contains zero private workstation paths
     bundle_text = (out_dir / "review-bundle.json").read_text(encoding="utf-8")
     for forbidden in ("C:\\Work", "C:/Work", "Users\\pm", "Users/pm", "p.mannerheim"):
         assert forbidden not in bundle_text
 
-    # Verify Explorer HTML syntax + real headless browser DOM rendering (R7!)
+    # Verify Explorer HTML syntax
     slower_html_path = out_dir / "explorer-slower" / "index.html"
-    incompat_html_path = out_dir / "explorer-incompatible" / "index.html"
+    assert (out_dir / "explorer-incompatible" / "index.html").is_file()
     html_text = slower_html_path.read_text(encoding="utf-8")
     assert "federationView()" in html_text
     assert '<th scope="col">' in html_text
@@ -192,19 +195,29 @@ def test_federated_hearing_aid_six_case_audited_loop_comparison_and_browser(tmp_
     else:
         assert sys.version_info >= (3, 13)
 
-    browser = _find_headless_browser()
-    if browser:
-        dom_slow = _render_dom_headless(browser, slower_html_path, "Federation", tmp_path, "slow")
-        assert "<h2>Federated cross-model analysis</h2>" in dom_slow
-        assert "10.5 ms" in dom_slow
-        assert "REQ-TIME-01" in dom_slow
-        assert '<th scope="col">' in dom_slow
-        assert "ENGINEERING ASSESSMENT: FAILED" in dom_slow
 
-        dom_blk = _render_dom_headless(browser, incompat_html_path, "Federation", tmp_path, "blk")
-        assert "ENGINEERING ASSESSMENT: BLOCKED" in dom_blk
-        assert "Quarantined boundary contracts" in dom_blk
-        assert "FED-002" in dom_blk
+def test_federated_hearing_aid_headless_browser_dom_utf8(tmp_path: Path) -> None:
+    """Item 3 & R7: Real headless browser DOM render decoded explicitly as UTF-8; explicit pytest.skip if unavailable."""
+    browser = _find_headless_browser()
+    if not browser:
+        pytest.skip("No headless Chromium/Edge browser available on this host")
+    demo = _load_demo_module()
+    out_dir = tmp_path / "browser-run"
+    demo.run_demo(out_dir)
+
+    dom_slow = _render_dom_headless(browser, out_dir / "explorer-slower" / "index.html", "Federation", tmp_path, "slow")
+    assert "<h2>Federated cross-model analysis</h2>" in dom_slow
+    assert "10.5 ms" in dom_slow
+    assert "REQ-TIME-01" in dom_slow
+    assert '<th scope="col">' in dom_slow
+    assert "ENGINEERING ASSESSMENT: FAILED" in dom_slow
+
+    dom_blk = _render_dom_headless(
+        browser, out_dir / "explorer-incompatible" / "index.html", "Federation", tmp_path, "blk"
+    )
+    assert "ENGINEERING ASSESSMENT: BLOCKED" in dom_blk
+    assert "Quarantined boundary contracts" in dom_blk
+    assert "FED-002" in dom_blk
 
 
 def test_p2_review_probes_converted_to_mandatory_assertions(tmp_path: Path) -> None:
@@ -297,6 +310,35 @@ def test_p2_review_probes_converted_to_mandatory_assertions(tmp_path: Path) -> N
     # Probe 8 (proposal schema accepts federation_digest)
     prop = json.loads((REPO_ROOT / "hearing-aid/proposals/cr001-alt-b-dsp-software.json").read_bytes())
     assert evidence.schema_errors({**prop, "federation_digest": bundle.federation_digest}, "proposal") == []
+
+    # Probe 9 (review-48defd8.py): Two-mode overload on NPU MUST NOT be masked by Capella's 70 MMAC/s estimate,
+    # and Flex DNN=111 on an otherwise passing baseline graph MUST be excluded from recommendation!
+    base_root = out_dir / "case-baseline"
+    base_study = json.loads((base_root / "decisions/hearing-aid-resources.json").read_bytes())
+    base_map = json.loads((base_root / "federation/config/budget-mapping.json").read_bytes())
+    base_budget = json.loads((base_root / "decisions/hearing-aid-budget-v2.json").read_bytes())
+    base_bundle = load_federated_bundle(base_root, records=records)
+
+    b_dis = copy.deepcopy(base_budget)
+    b_dis["products"]["Flex"]["modes"]["DNN"]["latency_ms"] = 111.0
+    r_dis = federation_budgets.evaluate_federated_codesign(base_bundle, base_study, base_map, budget_spec=b_dis)
+    assert r_dis["graph_feasible"] is True
+    assert r_dis["reconciliation_status"] == "disagreement"
+    assert r_dis["recommendation_eligible"] is False
+    assert any(e["product"] == "Flex" and e["mode"] == "DNN" for e in r_dis["excluded_from_recommendation"])
+
+    s_ov = copy.deepcopy(base_study)
+    s_ov["function_demands"][DNN_PA_FN]["demand"]["compute_mmac_s"] = 70.0
+    s_ov["node_capacities"][NPU_NODE]["capacity"]["compute_mmac_s"] = 120.0
+    m_ov = copy.deepcopy(base_map)
+    comp_map = next(r for r in m_ov["mappings"] if r["id"] == "HA-MAP-NPU-COMPUTE")
+    extra_ov = copy.deepcopy(comp_map)
+    extra_ov.update(id="HA-MAP-NPU-OTHER", mode="MVDR")
+    m_ov["mappings"].append(extra_ov)
+    r_ov = federation_budgets.evaluate_federated_codesign(base_bundle, s_ov, m_ov, budget_spec=base_budget, fail_on="error")
+    assert r_ov["passed"] is False
+    assert r_ov["codesign"]["nodes"][NPU_NODE]["resources"]["compute_mmac_s"]["status"] == "over"
+    assert r_ov["codesign"]["nodes"][NPU_NODE]["resources"]["compute_mmac_s"]["margin"] == pytest.approx(-38.0)
 
 
 def test_federated_hearing_aid_npu_capacity_under_at_and_above_usable(tmp_path: Path) -> None:

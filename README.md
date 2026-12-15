@@ -50,11 +50,12 @@ A concise, industrial-style digital hearing aid platform demonstrating the full 
 
 ## 5-Minute Guided Tour
 
-Requires **Python 3.13**. No Eclipse Capella installation is needed to run the entire walkthrough and explore every view.
+Requires **Python 3.13** and the matching **SEH core** package (pre-publication two-checkout workflow: install your local `seh` core checkout or wheel before `requirements.txt`, which pins `pytest` and `ruff`). No Eclipse Capella installation is needed to run the entire walkthrough and explore every view.
 
 **Windows PowerShell**
 ```powershell
 py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation <path-to-seh-core>
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe hearing-aid/scripts/run_demo.py
 ```
@@ -62,6 +63,7 @@ py -3.13 -m venv .venv
 **Linux / macOS**
 ```bash
 python3.13 -m venv .venv
+.venv/bin/python -m pip install --no-build-isolation <path-to-seh-core>
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python hearing-aid/scripts/run_demo.py
 ```

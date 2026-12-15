@@ -22,7 +22,13 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install SEH from modelharness/seh
-        run: python -m pip install -r requirements.txt
+        run: |
+          # Publication prerequisite: pin the published SEH core commit in requirements.txt
+          # before enabling hosted Pages rebuilds against the federated suite.
+          if [ -n "${SEH_CORE_SPEC:-}" ]; then
+            python -m pip install "${SEH_CORE_SPEC}"
+          fi
+          python -m pip install -r requirements.txt
       - name: Build Hearing Aid Product Family Explorer
         run: |
           python hearing-aid/scripts/run_demo.py --output work/pages-demo

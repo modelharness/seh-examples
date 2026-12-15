@@ -471,11 +471,14 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
                 else "Indeterminate cross-boundary calculation"
             )
             excluded_candidates.append(row)
-        elif res["passed"]:
-            passing_ranked.append(row)
-        else:
+        elif not res["passed"]:
             row["violated_requirements"] = sorted(res["violated_requirements"])
             failing_candidates.append(row)
+        elif res["budget_evaluation"].get("excluded_from_recommendation"):
+            row["exclusion_reason"] = "Unresolved cross-model reconciliation disagreement"
+            excluded_candidates.append(row)
+        else:
+            passing_ranked.append(row)
     passing_ranked.sort(key=lambda r: (-(r["dnn_slack_ms"] if r["dnn_slack_ms"] is not None else -1e9), r["candidate_id"]))
 
     baseline_vs_slower_comparison = {

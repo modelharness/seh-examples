@@ -28,6 +28,12 @@ jobs:
           python-version: '3.13'
       - name: Install pinned SEH release and test tools
         run: |
+          # Publication prerequisite: once the matching SEH core revision is published
+          # to modelharness/seh, pin `seh @ git+https://github.com/modelharness/seh.git@<sha>`
+          # inside requirements.txt (or pass SEH_CORE_SPEC via workflow env/input).
+          if [ -n "${SEH_CORE_SPEC:-}" ]; then
+            python -m pip install "${SEH_CORE_SPEC}"
+          fi
           python -m pip install -r requirements.txt
           python -m pip check
       - name: Static lint check (ruff)
