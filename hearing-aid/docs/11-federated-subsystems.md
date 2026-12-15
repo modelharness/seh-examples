@@ -13,18 +13,14 @@ and two versioned SysML v2 subsystem models:
 > `proposals/`, and CR-001 remain 100% untouched. Federation is mounted strictly opt-in inside
 > fresh staged copies created by `run_federated_demo.py`.
 
-## Compatible Core Revision & Two-Checkout Installation
+## Compatible Core Revision & Installation
 
-The federated showcase requires SEH core with **Milestone 1 (`INT-01..INT-03`)**,
-**Milestone 2 (`SYS-11..SYS-13`)**, and **R1–R7 integrity corrections** (Python `3.13`, `capellambse == 0.8.1`).
-Older published core commits (such as `9e7a74b`) do **not** include `seh.federation_budgets` or `seh.federation_impact`.
-
-Until the corrected core commit is published to `modelharness/seh`, install from a local two-checkout wheel into a clean virtual environment:
+The federated showcase is pinned and verified against `modelharness/seh@bbfacf2`
+(Python `3.13`, `capellambse == 0.8.1`), which includes Milestone 1 (`INT-01..INT-03`),
+Milestone 2 (`SYS-11..SYS-13`), R1–R7 integrity gates, and per-mode multi-node capacity evaluation.
 
 ```powershell
-# From a clean Python 3.13 virtual environment (non-editable wheel install):
-python -m pip install --no-deps --no-build-isolation <path-to-seh-core>
-python -m pip install capellambse==0.8.1 jsonschema==4.26.0 -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 > SysML v2 support in SEH remains explicitly labeled **experimental**. Independent OMG SysML v2

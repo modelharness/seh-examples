@@ -1,15 +1,3 @@
-# Companion showcase test & lint requirements.
-# NOTE (pre-publication two-checkout workflow):
-# The federated Hearing Aid suite (`tests/test_federated_hearing_aid.py`) requires
-# SEH core Milestone 2 + R1-R7 integrity fixes, which are not yet pushed to
-# github.com/modelharness/seh. Install the matching local SEH core checkout or
-# built wheel into an isolated virtual environment BEFORE installing this file:
-#
-#   python -m pip install --no-build-isolation <path-to-local-seh-core>
-#   python -m pip install -r requirements.txt
-#
-# Once the corrected SEH core commit is published to modelharness/seh, replace
-# the note above with the exact tested commit pin:
-#   seh @ git+https://github.com/modelharness/seh.git@<published-core-sha>
+seh @ git+https://github.com/modelharness/seh.git@bbfacf2
 pytest==9.1.1
 ruff==0.17.7
