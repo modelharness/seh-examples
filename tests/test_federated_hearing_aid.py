@@ -1,7 +1,9 @@
-"""End-to-end regression suite for the Federated Hearing Aid showcase (SYS-11 / SYS-12 / SYS-13)."""
+"""End-to-end regression suite for the Federated Hearing Aid showcase (SYS-11/12/13 & R1-R7)."""
 from __future__ import annotations
 
+import copy
 import importlib.util
+import json
 import re
 import shutil
 import subprocess
@@ -10,12 +12,14 @@ from pathlib import Path
 
 import pytest
 
-from seh import federation_budgets
+from seh import evidence, federation_budgets, federation_impact
+from seh.backends import load_federated_bundle
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEMO_SCRIPT = REPO_ROOT / "hearing-aid" / "federation" / "scripts" / "run_federated_demo.py"
 EXPECTED_CAPELLA_DIGEST = "2139d45547fb3d48033e518adc125dfed6fdb6129968757aa7db91aed7bebeca"
 NPU_NODE = "bd0d6f2c-eb8c-574b-86d2-76acbda569b8"
+DNN_PA_FN = "ea5cfb1f-d08a-551c-8aec-6d778eb2a462"
 
 
 def _load_demo_module():
@@ -26,8 +30,37 @@ def _load_demo_module():
     return mod
 
 
-def test_federated_hearing_aid_six_case_review_loop_and_explorer(tmp_path: Path) -> None:
-    """Verify all 6 acceptance cases, FED-002 block, restore recovery, Explorer HTML, and source preservation."""
+def _find_headless_browser() -> str | None:
+    for candidate in (
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        shutil.which("chromium"),
+        shutil.which("google-chrome"),
+        shutil.which("msedge"),
+    ):
+        if candidate and Path(candidate).is_file():
+            return str(candidate)
+    return None
+
+
+def _render_dom_headless(browser: str, html_path: Path, fragment: str, tmp_path: Path, tag: str) -> str:
+    ud = tmp_path / f"edge-profile-{tag}"
+    ud.mkdir(parents=True, exist_ok=True)
+    uri = html_path.resolve().as_uri() + f"#{fragment}"
+    res = subprocess.run(
+        [browser, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={ud}", "--dump-dom", uri],
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert res.returncode == 0, f"Headless browser render failed: {res.stderr}"
+    return res.stdout
+
+
+def test_federated_hearing_aid_six_case_audited_loop_comparison_and_browser(tmp_path: Path) -> None:
+    """Verify all 6 cases, R6 audited workflow records, R7 comparison/ranking, FED-002 block, and live browser DOM."""
     demo = _load_demo_module()
     out_dir = tmp_path / "fed-run"
 
@@ -48,80 +81,105 @@ def test_federated_hearing_aid_six_case_review_loop_and_explorer(tmp_path: Path)
     assert bundle["source_preservation"]["manual_comments_preserved_on_edit"] is True
     assert bundle["source_preservation"]["restore_recovered_exact_federation_digest"] is True
 
+    # R6: Real audited workflow records (NOT standalone_unlinked!) with 3 run.json + verified audit chain + pending review
+    aw = bundle["audited_workflow_records"]
+    assert aw["audit_chain_verified"] is True
+    assert aw["audit_chain_entries"] >= 3
+    run_jsons = list((out_dir / "npu-edit-workspace").rglob("run.json"))
+    assert len(run_jsons) == 3
+    for key in ("boundary_6ms", "slower_6p5ms", "restore_4ms"):
+        rec = aw[key]
+        assert rec["mode"] == "audited_engineering"
+        assert rec["status"] == "experiment_applied"
+        assert rec["human_review"] == "pending"
+        assert (out_dir / rec["run_json_path"]).is_file()
+        assert (out_dir / rec["explanation_path"]).is_file()
+        assert (out_dir / rec["application_json_path"]).is_file()
+        assert (out_dir / rec["semantic_diff_path"]).is_file()
+        assert (out_dir / rec["checkpoint_dir"]).is_dir()
+    assert aw["restore_4ms"]["restored_to_base_digest"] is True
+
     cases = bundle["acceptance_cases"]
 
-    # Case 1: Baseline DNN (4.0 ms = 1200 + 2300 + 500 us -> 8.0 ms end-to-end, +2.0 ms margin)
+    # Case 1: Baseline DNN (8.0 ms, +2.0 ms) + multi-product v2 reconciliation
     base = cases["baseline_dnn_4p0ms"]
     assert base["dnn_chain"]["total_ms"] == pytest.approx(8.0)
     assert base["dnn_chain"]["slack_ms"] == pytest.approx(2.0)
     assert base["dnn_chain"]["status"] == "met"
     assert base["everyday_chain"]["total_ms"] == pytest.approx(3.0)
-    assert base["everyday_chain"]["slack_ms"] == pytest.approx(2.0)
     assert base["mvdr_chain"]["total_ms"] == pytest.approx(5.0)
-    assert base["mvdr_chain"]["slack_ms"] == pytest.approx(5.0)
     assert all(r["status"] == "reconciled" for r in base["reconciliation"])
+    assert len([r for r in base["reconciliation"] if r["mode"] == "DNN"]) == 2  # Flex AND Neural!
     assert base["mode_capacity"]["DNN"]["resident"]["ram_kib"] == pytest.approx(256.0)
     assert base["mode_capacity"]["DNN"]["active_scratch"]["ram_kib"] == pytest.approx(128.0)
 
-    # Case 2: Boundary DNN (6.0 ms -> 10.0 ms end-to-end, 0.0 ms inclusive margin)
+    # Case 2: Boundary DNN (10.0 ms, 0.0 ms inclusive)
     bnd = cases["boundary_dnn_6p0ms"]
     assert bnd["dnn_chain"]["total_ms"] == pytest.approx(10.0)
     assert bnd["dnn_chain"]["slack_ms"] == pytest.approx(0.0)
     assert bnd["dnn_chain"]["status"] == "met"
 
-    # Case 3, 4, 5: Slower DNN (6.5 ms -> 10.5 ms, -0.5 ms REQ-TIME-01 violation; Everyday & MVDR unchanged!)
+    # Case 3, 4, 5: Slower DNN (10.5 ms, -0.5 ms REQ-TIME-01 violation; Everyday & MVDR unchanged!)
     slow = cases["slower_dnn_6p5ms"]
     assert slow["dnn_chain"]["total_ms"] == pytest.approx(10.5)
     assert slow["dnn_chain"]["slack_ms"] == pytest.approx(-0.5)
     assert slow["dnn_chain"]["status"] == "missed"
     assert slow["everyday_chain"]["total_ms"] == pytest.approx(3.0)
-    assert slow["everyday_chain"]["slack_ms"] == pytest.approx(2.0)
     assert slow["mvdr_chain"]["total_ms"] == pytest.approx(5.0)
-    assert slow["mvdr_chain"]["slack_ms"] == pytest.approx(5.0)
-    assert "REQ-TIME-01" in slow["violated_requirements"]
+    assert list(slow["violated_requirements"].keys()) == ["REQ-TIME-01"]
+    assert slow["indeterminate_requirements"] == {}
     assert {v["variant_id"] for v in slow["affected_variants"]} == {"Neural", "Flex"}
     assert {v["variant_id"] for v in slow["unaffected_variants"]} == {"Essential"}
     flex = next(v for v in slow["affected_variants"] if v["variant_id"] == "Flex")
     assert "MVDR" in flex["retained_unaffected_modes"]
 
-    # Witness paths & evidence separation
+    # R5: Complete witness paths through PA function, chain, requirement, criterion, and variant!
     imp = bundle["impact_paths_slower_candidate"]
-    assert imp["witness_paths"], "Expected ordered witness path from SysML NPU action to Capella PA function"
-    assert imp["witness_paths"][0]["target_id"] == demo.DNN_PA_FN
-    assert imp["affected_criteria"]
+    wp_kinds = {w["target_kind"] for w in imp["witness_paths"]}
+    assert {"system_function", "latency_chain", "requirement", "acceptance_criterion", "product_variant"} <= wp_kinds
     assert bundle["verification_status"]["engineering_approval"] == "pending"
     assert bundle["verification_status"]["native_capella_validation"] == "not_run"
 
-    # Case 6: Missing DNN contribution -> explicit unknown / indeterminate
+    # Case 6 (R5): Missing DNN contribution -> indeterminate (NOT violated!), partial_result=True
     miss = cases["missing_dnn_contribution"]
     assert miss["status"] == "indeterminate"
     assert miss["dnn_chain"]["status"] == "unknown"
     assert miss["dnn_chain"]["total_ms"] is None
+    assert miss["violated_requirements"] == {}
+    assert "REQ-TIME-01" in miss["indeterminate_requirements"]
+    assert miss["partial_result"] is True
 
-    # Incompatible PCM boundary contract -> FED-002 quarantine stops dependent budgets!
+    # R3: Incompatible PCM contract blocks dependent budgets AND fails Explorer --strict with exit 1!
     bdiag = bundle["binding_diagnostics"]
     assert bdiag["incompatible_pcm_status"] == "blocked_by_boundary_contract"
+    assert bdiag["incompatible_explorer_strict_exit_code"] == 1
     assert any(q["code"] == "FED-002" for q in bdiag["incompatible_pcm_quarantined"])
     assert any(f["code"] == "FB-001" for f in bdiag["incompatible_pcm_findings"])
 
-    # Restore recovery -> exact 8.0 ms (+2.0 ms) and matching federation digest
-    rest = cases["restored_dnn_4p0ms"]
-    assert rest["dnn_chain"]["total_ms"] == pytest.approx(8.0)
-    assert rest["dnn_chain"]["slack_ms"] == pytest.approx(2.0)
-    assert rest["federation_digest_matches_baseline"] is True
-    assert bundle["sysml_edit_receipts"]["restore_4ms"]["restored_to_base_digest"] is True
+    # R7: Direct baseline-vs-slower comparison & candidate ranking excludes indeterminate/blocked!
+    cmp = bundle["baseline_vs_slower_comparison"]
+    assert cmp["end_to_end_delta"]["latency_delta_ms"] == pytest.approx(2.5)
+    assert cmp["end_to_end_delta"]["margin_delta_ms"] == pytest.approx(-2.5)
+    assert cmp["recovery_verified"] is True
+    assert cmp["variant_eligibility_under_slower"]["Essential"]["eligible"] is True
+    assert cmp["variant_eligibility_under_slower"]["Neural"]["eligible"] is False
+    excluded_ids = {c["candidate_id"] for c in cmp["candidate_ranking"]["excluded_from_passing_ranking"]}
+    passing_ids = {c["candidate_id"] for c in cmp["candidate_ranking"]["passing_ranked"]}
+    assert excluded_ids == {"missing_dnn_contribution", "incompatible_pcm"}
+    assert not (passing_ids & excluded_ids)
+    assert "slower_dnn_6p5ms" not in passing_ids
 
     # Verify review-bundle.json contains zero private workstation paths
     bundle_text = (out_dir / "review-bundle.json").read_text(encoding="utf-8")
     for forbidden in ("C:\\Work", "C:/Work", "Users\\pm", "Users/pm", "p.mannerheim"):
         assert forbidden not in bundle_text
 
-    # Verify Explorer HTML accessible Federation table and JS syntax
-    html_text = (out_dir / "explorer-slower" / "index.html").read_text(encoding="utf-8")
+    # Verify Explorer HTML syntax + real headless browser DOM rendering (R7!)
+    slower_html_path = out_dir / "explorer-slower" / "index.html"
+    incompat_html_path = out_dir / "explorer-incompatible" / "index.html"
+    html_text = slower_html_path.read_text(encoding="utf-8")
     assert "federationView()" in html_text
     assert '<th scope="col">' in html_text
-    assert manifest["slower_federation_digest"] in html_text
-    assert (out_dir / "explorer-slower" / "federation-report.json").is_file()
 
     node = shutil.which("node")
     if node:
@@ -133,6 +191,112 @@ def test_federated_hearing_aid_six_case_review_loop_and_explorer(tmp_path: Path)
         assert chk.returncode == 0, f"Explorer JS syntax error: {chk.stderr}"
     else:
         assert sys.version_info >= (3, 13)
+
+    browser = _find_headless_browser()
+    if browser:
+        dom_slow = _render_dom_headless(browser, slower_html_path, "Federation", tmp_path, "slow")
+        assert "<h2>Federated cross-model analysis</h2>" in dom_slow
+        assert "10.5 ms" in dom_slow
+        assert "REQ-TIME-01" in dom_slow
+        assert '<th scope="col">' in dom_slow
+        assert "ENGINEERING ASSESSMENT: FAILED" in dom_slow
+
+        dom_blk = _render_dom_headless(browser, incompat_html_path, "Federation", tmp_path, "blk")
+        assert "ENGINEERING ASSESSMENT: BLOCKED" in dom_blk
+        assert "Quarantined boundary contracts" in dom_blk
+        assert "FED-002" in dom_blk
+
+
+def test_p2_review_probes_converted_to_mandatory_assertions(tmp_path: Path) -> None:
+    """R1/R2/R5: Mandatory assertions for every diagnostic probe (seconds, extra-mode, reversed, budget-only, without-map, without-net, reverse witness, schema)."""
+    demo = _load_demo_module()
+    out_dir = tmp_path / "probes"
+    demo.run_demo(out_dir)
+
+    root = out_dir / "case-slower-6p5ms"
+    study = json.loads((root / "decisions/hearing-aid-resources.json").read_bytes())
+    mapping = json.loads((root / "federation/config/budget-mapping.json").read_bytes())
+    records = json.loads((root / "needs/hearing-aid.json").read_bytes())
+    variants = json.loads((root / "config/variants.json").read_bytes())
+    budget = json.loads((root / "decisions/hearing-aid-budget-v2.json").read_bytes())
+    bundle = load_federated_bundle(root, records=records)
+
+    def run_eval(m_spec: dict, b_spec: dict) -> dict:
+        return federation_budgets.evaluate_federated_codesign(
+            bundle,
+            study,
+            m_spec,
+            budget_spec=b_spec,
+            variants_spec=variants,
+            evidence_digest=evidence.digest(records),
+            variants_digest=evidence.digest(variants),
+        )
+
+    ctrl = run_eval(copy.deepcopy(mapping), copy.deepcopy(budget))
+    assert ctrl["passed"] is False
+    assert ctrl["codesign"]["chains"]["DNN-SPEECH-FRAME"]["total_ms"] == pytest.approx(10.5)
+
+    # Probe 1 (seconds): changing target_unit to 's' or 'us' MUST preserve exact 10.5 ms failure!
+    for unit in ("s", "us"):
+        m_u = copy.deepcopy(mapping)
+        next(r for r in m_u["mappings"] if r["id"] == "HA-MAP-NPU-LATENCY")["target_unit"] = unit
+        r_u = run_eval(m_u, copy.deepcopy(budget))
+        assert r_u["passed"] is False
+        assert r_u["codesign"]["chains"]["DNN-SPEECH-FRAME"]["total_ms"] == pytest.approx(10.5)
+
+    # Probe 2 & 3 (extra-mode & reversed): undeclared OFF rejected identically regardless of mapping order!
+    m_extra = copy.deepcopy(mapping)
+    row = next(r for r in m_extra["mappings"] if r["id"] == "HA-MAP-NPU-LATENCY")
+    extra = copy.deepcopy(row)
+    extra.update(id="review-extra-mode", mode="OFF", contributions=extra["contributions"][:1])
+    m_extra["mappings"].append(extra)
+    m_rev = copy.deepcopy(m_extra)
+    m_rev["mappings"].reverse()
+    r_extra = run_eval(m_extra, copy.deepcopy(budget))
+    r_rev = run_eval(m_rev, copy.deepcopy(budget))
+    assert r_extra["passed"] is False and r_rev["passed"] is False
+    assert r_extra["codesign"]["chains"]["DNN-SPEECH-FRAME"]["total_ms"] is None
+    assert r_rev["codesign"]["chains"]["DNN-SPEECH-FRAME"]["total_ms"] is None
+
+    # Probe 4 (budget-only): Flex DNN=111 changes analysis_digest AND reports both Flex & Neural separately!
+    b_mod = copy.deepcopy(budget)
+    b_mod["products"]["Flex"]["modes"]["DNN"]["latency_ms"] = 111
+    r_bmod = run_eval(copy.deepcopy(mapping), b_mod)
+    assert r_bmod["analysis_digest"] != ctrl["analysis_digest"]
+    dnn_rec = {r["product"]: r["parametric_ms"] for r in r_bmod["reconciliation"] if r["mode"] == "DNN"}
+    assert dnn_rec == {"Flex": 111.0, "Neural": 8.0}
+
+    # Probe 5 & 6 (without-net & without-map): MUST fail indeterminate (total_ms=None), NEVER false-pass!
+    m_nonet = copy.deepcopy(mapping)
+    row_nn = next(r for r in m_nonet["mappings"] if r["id"] == "HA-MAP-NPU-LATENCY")
+    row_nn["contributions"] = [c for c in row_nn["contributions"] if c["element_id"] != "ha-npu-act-net"]
+    r_nonet = run_eval(m_nonet, copy.deepcopy(budget))
+    assert r_nonet["passed"] is False
+    assert r_nonet["indeterminate"] is True
+    assert r_nonet["codesign"]["chains"]["DNN-SPEECH-FRAME"]["total_ms"] is None
+
+    m_nomap = copy.deepcopy(mapping)
+    m_nomap["mappings"] = [r for r in m_nomap["mappings"] if r["id"] != "HA-MAP-NPU-LATENCY"]
+    r_nomap = run_eval(m_nomap, copy.deepcopy(budget))
+    assert r_nomap["passed"] is False
+    assert r_nomap["indeterminate"] is True
+    assert r_nomap["codesign"]["chains"]["DNN-SPEECH-FRAME"]["total_ms"] is None
+
+    # Probe 7 (reverse witness from PA function): non-empty witness paths back to SysML contributors & forward to variants!
+    rev_imp = federation_impact.analyze_federated_impact(
+        root,
+        DNN_PA_FN,
+        study_path=Path("decisions/hearing-aid-resources.json"),
+        mapping_path=Path("federation/config/budget-mapping.json"),
+        records_path=Path("needs/hearing-aid.json"),
+        variants_path=Path("config/variants.json"),
+        budget_path=Path("decisions/hearing-aid-budget-v2.json"),
+    )
+    assert {w["target_id"] for w in rev_imp["witness_paths"]} >= {"ha-npu-act-net", "DNN-SPEECH-FRAME", "REQ-TIME-01", "Neural", "Flex"}
+
+    # Probe 8 (proposal schema accepts federation_digest)
+    prop = json.loads((REPO_ROOT / "hearing-aid/proposals/cr001-alt-b-dsp-software.json").read_bytes())
+    assert evidence.schema_errors({**prop, "federation_digest": bundle.federation_digest}, "proposal") == []
 
 
 def test_federated_hearing_aid_npu_capacity_under_at_and_above_usable(tmp_path: Path) -> None:

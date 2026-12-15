@@ -13,14 +13,26 @@ and two versioned SysML v2 subsystem models:
 > `proposals/`, and CR-001 remain 100% untouched. Federation is mounted strictly opt-in inside
 > fresh staged copies created by `run_federated_demo.py`.
 
-## Compatible Core Revision
+## Compatible Core Revision & Two-Checkout Installation
 
-- Tested against `modelharness/seh` core **Milestone 2 (`SYS-11` / `SYS-12` / `SYS-13`)** (`seh >= 0.2.0`, Python 3.13, `capellambse == 0.8.1`).
-- Note: SysML v2 support in SEH remains explicitly labeled **experimental** (zero-dependency recursive-descent parser & resolver; independent OMG SysML v2 and native Capella 7.1.0 validations are tracked separately as `not_run`).
+The federated showcase requires SEH core with **Milestone 1 (`INT-01..INT-03`)**,
+**Milestone 2 (`SYS-11..SYS-13`)**, and **R1–R7 integrity corrections** (Python `3.13`, `capellambse == 0.8.1`).
+Older published core commits (such as `9e7a74b`) do **not** include `seh.federation_budgets` or `seh.federation_impact`.
+
+Until the corrected core commit is published to `modelharness/seh`, install from a local two-checkout wheel into a clean virtual environment:
+
+```powershell
+# From a clean Python 3.13 virtual environment (non-editable wheel install):
+python -m pip install --no-deps --no-build-isolation <path-to-seh-core>
+python -m pip install capellambse==0.8.1 jsonschema==4.26.0 -r requirements.txt
+```
+
+> SysML v2 support in SEH remains explicitly labeled **experimental**. Independent OMG SysML v2
+> validation, native Capella 7.1.0 validation, and live Eclipse SysON checks are tracked separately as `not_run`.
 
 ## One-Command Demonstration
 
-Run from the repository root (`seh-examples/`), supplying a brand-new output directory:
+Run from the companion repository root (`seh-examples/`), supplying a brand-new output directory:
 
 ```bash
 python hearing-aid/federation/scripts/run_federated_demo.py --output tmp-federated-demo
@@ -28,10 +40,10 @@ python hearing-aid/federation/scripts/run_federated_demo.py --output tmp-federat
 
 The runner:
 1. Stages isolated copies (refusing to overwrite any existing directory).
-2. Replaces Capella's `Estimate neural speech mask` (`ea5cfb1f-d08a-551c-8aec-6d778eb2a462`) `4.0 ms` estimate with the sum of three sequential SysML v2 steps (`1200 us + 2300 us + 500 us = 4.0 ms`), preserving both `0.4 ms` NPU interconnect traversals once and the remaining `4.0 ms` of the chain (`8.0 ms` total, reconciled against `hearing-aid-budget-v2.json`).
-3. Applies audited narrow SysML v2 `set_attribute` proposals (verifying prior value, unit, comment preservation, and post-write reload) to inject the boundary (`6.0 ms`) and slower (`6.5 ms`) DNN timing faults, and restores back to `4.0 ms`.
-4. Runs negative controls for missing DNN contribution (`unknown`) and incompatible boundary PCM item (`LegacyPcmStream` vs `AudioFrame`, triggering `FED-002` quarantine and stopping dependent calculations via `FB-001`).
-5. Publishes interactive offline Explorer HTML bundles (`explorer-baseline/index.html`, `explorer-slower/index.html`) with an accessible `Federation` table view and a machine-readable `review-bundle.json`.
+2. Replaces Capella's `Estimate neural speech mask` (`ea5cfb1f-d08a-551c-8aec-6d778eb2a462`) `4.0 ms` estimate with the sum of three sequential SysML v2 steps (`1200 us + 2300 us + 500 us = 4.0 ms`), preserving both `0.4 ms` NPU interconnect traversals once and the remaining `4.0 ms` of the chain (`8.0 ms` total, reconciled per-product against `hearing-aid-budget-v2.json`).
+3. Executes all three NPU timing edits (`boundary-6ms`, `slower-6p5ms`, `restored-4ms`) through SEH's **evidence-bound `workflow.run`** path (`needs/npu-evidence.json`, `REQ-TIME-01`, `runs/*/run.json`, `runs/audit-chain.jsonl`, `explanation.md`, recoverable `checkpoint/`, `"mode": "audited_engineering"`, and `human_review.status == "pending"`).
+4. Runs negative controls for missing DNN contribution (`indeterminate`, zero `violated_requirements`, `partial_result=True`) and incompatible boundary PCM item (`LegacyPcmStream` vs `AudioFrame`, triggering `FED-002` quarantine, stopping dependent calculations via `FB-001`, and failing `seh explore --strict` with exit code `1`).
+5. Publishes interactive offline Explorer HTML bundles (`explorer-baseline/index.html`, `explorer-slower/index.html`, `explorer-incompatible/index.html`) with an accessible `Federation` table view and a machine-readable `review-bundle.json` containing a direct baseline-vs-slower comparison and candidate ranking (excluding indeterminate/blocked candidates).
 
 ## Expected Quantitative Results (Synthetic Engineering Estimates)
 
@@ -42,8 +54,8 @@ The runner:
 | Slower DNN (`1200 + 4800 + 500 us`) | `6.5 ms` | `10.5 ms` | `-0.5 ms` | `REQ-TIME-01` predicted violation |
 | Everyday under slower candidate | — | `3.0 ms` | `+2.0 ms` | Unchanged |
 | MVDR under slower candidate | `1.8 ms` (DSP) | `5.0 ms` | `+5.0 ms` | Unchanged |
-| Missing DNN contribution | `unknown` | `unknown` | `unknown` | Indeterminate — cannot establish compliance |
-| Incompatible PCM contract (`FED-002`) | blocked | blocked | blocked | Quarantined — dependent budgets stopped (`FB-001`) |
+| Missing DNN contribution | `unknown` | `unknown` | `unknown` | Indeterminate (`violated={}`, `partial_result=True`) |
+| Incompatible PCM contract (`FED-002`) | blocked | blocked | blocked | Quarantined (`FB-001`, Explorer `--strict` exits `1`) |
 | Restored DNN (`4800 -> 2300 us`) | `4.0 ms` | `8.0 ms` | `+2.0 ms` | Exact recovery of baseline `federation_digest` |
 
 ### Product Variant Impact Under Slower Candidate (`6.5 ms`)

@@ -1,10 +1,14 @@
-"""Portable, non-destructive Federated Hearing Aid demonstration runner (SYS-11 / SYS-12 / SYS-13).
+"""Portable, non-destructive Federated Hearing Aid demonstration runner (SYS-11 / SYS-12 / SYS-13 / R6 / R7).
 
 Stages isolated copies of the Hearing Aid Capella reference model and opt-in
 SysML v2 Audio DSP / Neural NPU subsystems into a brand-new ``--output``
 directory, executes the complete 6-case fault-injection and recovery exercise
-using SEH's audited ``set_attribute`` SysML v2 writer, generates interactive
-Explorer HTML bundles, and writes a machine-readable ``review-bundle.json``.
+through SEH's **evidence-bound ``workflow.run``** path (requirement-linked
+proposals, ``runs/*/run.json``, ``runs/audit-chain.jsonl``, recoverable
+checkpoints, semantic diffs, and pending human review), generates interactive
+Explorer HTML bundles (including the blocked contract diagnostic view), and
+writes a machine-readable ``review-bundle.json`` with direct baseline-vs-slower
+comparison and candidate ranking.
 
 Never mutates the Hearing Aid reference model or overwrites an existing output directory.
 """
@@ -18,8 +22,16 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from seh import cli, evidence, federation_budgets, federation_impact, linter
-from seh.backends.sysmlv2 import writer as sysml_writer
+from seh import (
+    cli,
+    evidence,
+    federation_budgets,
+    federation_impact,
+    linter,
+    provenance,
+    workflow,
+)
+from seh.backends import load_federated_bundle
 from seh.backends.sysmlv2.backend import hashes as sysml_hashes
 from seh.inspection import InspectionError
 
@@ -39,6 +51,10 @@ def _dir_sha256_manifest(directory: Path) -> dict[str, str]:
         rel = fpath.relative_to(directory).as_posix()
         out[rel] = hashlib.sha256(fpath.read_bytes()).hexdigest()
     return out
+
+
+def _file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _stage_federated_copy(
@@ -80,10 +96,11 @@ def _stage_federated_copy(
     return dest
 
 
-def _stage_standalone_npu_workspace(dest: Path) -> tuple[Path, str]:
-    """Create an isolated SysML v2 project for audited ``set_attribute`` edits on ``neural_npu.sysml``."""
+def _stage_audited_npu_workspace(dest: Path) -> tuple[Path, str, dict[str, Any]]:
+    """Create an isolated SysML v2 project with requirement-linked evidence for audited ``workflow.run`` edits."""
     (dest / "model").mkdir(parents=True)
     (dest / "config").mkdir(parents=True)
+    (dest / "needs").mkdir(parents=True)
     src = FED_ROOT / "subsystems" / "neural_npu" / "neural_npu.sysml"
     shutil.copy2(src, dest / "model" / "neural_npu.sysml")
     h = sysml_hashes(dest / "model")
@@ -102,25 +119,88 @@ def _stage_standalone_npu_workspace(dest: Path) -> tuple[Path, str]:
         'reports_directory = "reports"\n',
         encoding="utf-8",
     )
-    return dest, evidence.digest(h)
+    npu_records: dict[str, Any] = {
+        "schema_version": 1,
+        "sources": [
+            {
+                "id": "SRC-NPU-01",
+                "kind": "document",
+                "locator": "hearing-aid/needs/hearing-aid.json#REQ-TIME-01",
+                "excerpt": "End-to-end DNN audio processing latency shall remain <= 10.0 ms.",
+                "status": "draft",
+            }
+        ],
+        "assumptions": [],
+        "needs": [
+            {
+                "id": "NEED-NPU-01",
+                "source_ids": ["SRC-NPU-01"],
+                "assumption_ids": [],
+                "statement": "Control NPU speech-mask execution timing within system audio frame budget.",
+                "status": "draft",
+            }
+        ],
+        "requirements": [
+            {
+                "id": "REQ-TIME-01",
+                "need_ids": ["NEED-NPU-01"],
+                "source_ids": ["SRC-NPU-01"],
+                "assumption_ids": [],
+                "statement": "Quantized NPU speech-mask inference timing shall preserve the 10.0 ms end-to-end DNN audio deadline.",
+                "acceptance_criteria": [
+                    "DNN-SPEECH-FRAME end-to-end latency <= 10.0 ms across DSP-NPU-DSP audio path"
+                ],
+                "status": "draft",
+            }
+        ],
+        "decisions": [],
+        "links": [
+            {
+                "id": "LINK-NPU-TIME-01",
+                "record_id": "REQ-TIME-01",
+                "model_id": NPU_NET_ACTION,
+                "relation": "candidate_target",
+                "rationale": "runQuantizedNet owns the dominant NPU inference latency step in NeuralNPUSubsystem.",
+                "status": "draft",
+            }
+        ],
+    }
+    (dest / "needs" / "npu-evidence.json").write_text(json.dumps(npu_records, indent=2) + "\n", encoding="utf-8")
+    return dest, evidence.digest(h), npu_records
 
 
-def _apply_npu_timing_edit(
+def _run_audited_npu_timing_workflow(
     npu_ws: Path,
+    records: dict[str, Any],
     *,
+    run_id: str,
     proposal_id: str,
+    request_text: str,
     destination: str,
     base_digest: str,
     expected_prior_us: int,
     new_us: int,
     source_workcopy: str | None = None,
-) -> tuple[dict[str, Any], Path]:
-    """Apply a narrow audited ``set_attribute`` proposal to ``ha-npu-act-net.execution_time``."""
-    proposal = {
+) -> tuple[dict[str, Any], dict[str, Any], Path]:
+    """Execute a requirement-linked ``set_attribute`` edit through SEH's audited ``workflow.run`` path."""
+    bundle = load_federated_bundle(npu_ws, workcopy=source_workcopy, records=records)
+    proposal: dict[str, Any] = {
         "schema_version": 1,
         "id": proposal_id,
         "status": "draft",
+        "review_required": True,
         "base_digest": base_digest,
+        "evidence_digest": evidence.digest(records),
+        "federation_digest": bundle.federation_digest,
+        "requirement_ids": ["REQ-TIME-01"],
+        "operation_requirements": {"OP-1": ["REQ-TIME-01"]},
+        "affected_ids": [NPU_NET_ACTION],
+        "rationale": request_text,
+        "expected_checks": [
+            "Verify expected prior value and unit before editing",
+            "Verify reloaded execution_time and preserved comments/IDs",
+            "Re-evaluate federated Capella + SysML v2 timing margins",
+        ],
         "operations": [
             {
                 "id": "OP-1",
@@ -134,17 +214,21 @@ def _apply_npu_timing_edit(
             }
         ],
     }
-    receipt = sysml_writer.apply_sysmlv2_proposal(
+    run_record = workflow.run(
         npu_ws,
-        None,
+        run_id,
+        request_text,
+        records,
         proposal,
-        destination,
-        source_workcopy=source_workcopy,
+        destination=destination,
+        workcopy=source_workcopy,
         allow_draft=True,
-        standalone=True,
     )
+    if not run_record["passed"]:
+        raise RuntimeError(f"Audited workflow {run_id} failed: {run_record.get('error')}")
+    app_receipt = json.loads((npu_ws / "work" / destination / "application.json").read_text(encoding="utf-8"))
     edited_file = npu_ws / "work" / destination / "project" / "neural_npu.sysml"
-    return receipt, edited_file
+    return run_record, app_receipt, edited_file
 
 
 def _evaluate_case(case_dir: Path) -> dict[str, Any]:
@@ -172,6 +256,7 @@ def _evaluate_case(case_dir: Path) -> dict[str, Any]:
         "model_digest": budget_report["model_digest"],
         "federation_digest": budget_report["federation_digest"],
         "analysis_digest": budget_report["analysis_digest"],
+        "policy": budget_report["policy"],
         "budget_status": budget_report["status"],
         "passed": budget_report["passed"],
         "indeterminate": budget_report["indeterminate"],
@@ -191,10 +276,44 @@ def _evaluate_case(case_dir: Path) -> dict[str, Any]:
         "reconciliation": budget_report["reconciliation"],
         "mode_capacity": budget_report["mode_capacity"],
         "violated_requirements": impact_report["violated_requirements"],
+        "indeterminate_requirements": impact_report["indeterminate_requirements"],
+        "blocked_requirements": impact_report["blocked_requirements"],
+        "review_only_requirements": impact_report["review_only_requirements"],
         "affected_variants": impact_report["affected_variants"],
         "unaffected_variants": impact_report["unaffected_variants"],
         "impact": impact_report,
         "budget_evaluation": budget_report,
+    }
+
+
+def _workflow_evidence_summary(output_dir: Path, npu_ws: Path, run_record: dict[str, Any], receipt: dict[str, Any]) -> dict[str, Any]:
+    run_id = run_record["run_id"]
+    dest = receipt["workcopy"]
+    run_json = npu_ws / "runs" / run_id / "run.json"
+    explanation = npu_ws / "runs" / run_id / "explanation.md"
+    app_json = npu_ws / "work" / dest / "application.json"
+    diff_json = npu_ws / "work" / dest / "semantic-diff.json"
+    checkpoint_dir = npu_ws / "work" / dest / "checkpoint"
+    return {
+        "run_id": run_id,
+        "proposal_id": receipt["proposal_id"],
+        "mode": receipt["mode"],
+        "status": run_record["status"],
+        "human_review": run_record["human_review"],
+        "base_digest": receipt["base_digest"],
+        "after_digest": receipt["after_digest"],
+        "proposal_digest": run_record["proposal_digest"],
+        "evidence_digest": run_record["evidence_digest"],
+        "federation_digest": run_record["federation_digest"],
+        "run_json_path": run_json.relative_to(output_dir).as_posix(),
+        "run_json_sha256": _file_sha256(run_json),
+        "explanation_path": explanation.relative_to(output_dir).as_posix(),
+        "application_json_path": app_json.relative_to(output_dir).as_posix(),
+        "semantic_diff_path": diff_json.relative_to(output_dir).as_posix(),
+        "checkpoint_dir": checkpoint_dir.relative_to(output_dir).as_posix(),
+        "checkpoint_hashes": receipt["checkpoint_hashes"],
+        "outcomes": receipt["outcomes"],
+        "semantic_diff_summary": json.loads(diff_json.read_text(encoding="utf-8"))["summary"],
     }
 
 
@@ -212,33 +331,45 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
 
     output_dir.mkdir(parents=True, exist_ok=False)
 
-    # 1. Stage standalone SysML v2 edit workspace for audited set_attribute proposals
-    npu_ws, npu_base_digest = _stage_standalone_npu_workspace(output_dir / "npu-edit-workspace")
-    boundary_receipt, boundary_sysml = _apply_npu_timing_edit(
+    # 1. Stage requirement-linked audited SysML v2 workspace & run real workflow.run edits (R6!)
+    npu_ws, npu_base_digest, npu_records = _stage_audited_npu_workspace(output_dir / "npu-edit-workspace")
+    boundary_run, boundary_receipt, boundary_sysml = _run_audited_npu_timing_workflow(
         npu_ws,
+        npu_records,
+        run_id="npu-boundary-6ms",
         proposal_id="HA-NPU-BOUNDARY-6MS",
+        request_text="Evaluate inclusive 10.0 ms timing boundary by setting runQuantizedNet execution_time to 4300 us.",
         destination="boundary-6ms",
         base_digest=npu_base_digest,
         expected_prior_us=2300,
-        new_us=4300,  # 1200 + 4300 + 500 = 6000 us = 6.0 ms -> 10.0 ms total (0.0 ms margin)
+        new_us=4300,
     )
-    slower_receipt, slower_sysml = _apply_npu_timing_edit(
+    slower_run, slower_receipt, slower_sysml = _run_audited_npu_timing_workflow(
         npu_ws,
+        npu_records,
+        run_id="npu-slower-6p5ms",
         proposal_id="HA-NPU-SLOWER-6P5MS",
+        request_text="Inject synthetic 6.5 ms NPU compute fault (4800 us) to verify REQ-TIME-01 impact and margins.",
         destination="slower-6p5ms",
         base_digest=npu_base_digest,
         expected_prior_us=2300,
-        new_us=4800,  # 1200 + 4800 + 500 = 6500 us = 6.5 ms -> 10.5 ms total (-0.5 ms violation)
+        new_us=4800,
     )
-    restore_receipt, restored_sysml = _apply_npu_timing_edit(
+    restore_run, restore_receipt, restored_sysml = _run_audited_npu_timing_workflow(
         npu_ws,
+        npu_records,
+        run_id="npu-restore-4ms",
         proposal_id="HA-NPU-RESTORE-4MS",
+        request_text="Restore runQuantizedNet execution_time from 4800 us back to 2300 us and verify exact recovery.",
         destination="restored-4ms",
         base_digest=slower_receipt["after_digest"],
         expected_prior_us=4800,
-        new_us=2300,  # Restores exact 4.0 ms baseline
+        new_us=2300,
         source_workcopy="slower-6p5ms",
     )
+    audit_chain_check = provenance.verify_chain(npu_ws)
+    if not audit_chain_check["passed"]:
+        raise RuntimeError(f"NPU audit chain verification failed: {audit_chain_check}")
 
     # Prepare missing-metric negative control .sysml on isolated copy
     missing_sysml = output_dir / "missing-metric-neural_npu.sysml"
@@ -264,45 +395,144 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
     res_incompat = _evaluate_case(case_incompat_dir)
     res_restored = _evaluate_case(case_restored_dir)
 
-    # 3. Generate interactive Explorer bundles (baseline + slower candidate) with Federation accessible tables
-    for label, cdir in (("explorer-baseline", case_baseline_dir), ("explorer-slower", case_slower_dir)):
-        rc = cli.main(
-            [
-                "explore",
-                "--project-root",
-                str(cdir),
-                "--records",
-                "needs/hearing-aid.json",
-                "--variants",
-                "config/variants.json",
-                "--budgets",
-                "decisions/hearing-aid-budget-v2.json",
-                "--resources",
-                "decisions/hearing-aid-resources.json",
-                "--mapping",
-                "federation/config/budget-mapping.json",
-                "--impact-element",
-                NPU_NET_ACTION,
-                "--output",
-                f"reports/{label}",
-                "--json",
-            ]
-        )
-        if rc != 0:
-            raise RuntimeError(f"Explorer generation failed for {label} (exit {rc})")
+    # 3. Generate interactive Explorer bundles (baseline, slower, AND blocked incompatible contract!)
+    explorer_exit_codes: dict[str, int] = {}
+    for label, cdir, strict in (
+        ("explorer-baseline", case_baseline_dir, True),
+        ("explorer-slower", case_slower_dir, False),
+        ("explorer-incompatible", case_incompat_dir, True),
+    ):
+        cmd = [
+            "explore",
+            "--project-root",
+            str(cdir),
+            "--records",
+            "needs/hearing-aid.json",
+            "--variants",
+            "config/variants.json",
+            "--budgets",
+            "decisions/hearing-aid-budget-v2.json",
+            "--resources",
+            "decisions/hearing-aid-resources.json",
+            "--mapping",
+            "federation/config/budget-mapping.json",
+            "--impact-element",
+            NPU_NET_ACTION,
+            "--output",
+            f"reports/{label}",
+            "--json",
+        ]
+        if strict:
+            cmd.append("--strict")
+        rc = cli.main(cmd)
+        explorer_exit_codes[label] = rc
+        if label == "explorer-baseline" and rc != 0:
+            raise RuntimeError(f"Baseline Explorer failed strict check (exit {rc})")
+        if label == "explorer-incompatible" and rc == 0:
+            raise RuntimeError("Incompatible PCM Explorer unexpectedly passed under --strict!")
         shutil.copytree(cdir / "reports" / label, output_dir / label)
 
     # 4. Verify reference files stayed 100% immutable
     ref_capella_after = _dir_sha256_manifest(EXAMPLE_ROOT / "model")
     ref_sysml_after = _dir_sha256_manifest(FED_ROOT / "subsystems")
     source_preserved = (ref_capella_before == ref_capella_after) and (ref_sysml_before == ref_sysml_after)
-
-    slower_diff = json.loads((npu_ws / "work" / "slower-6p5ms" / "semantic-diff.json").read_text(encoding="utf-8"))
     comment_preserved = "baseline quantized mask network targets 4.0 ms" in slower_sysml.read_text(encoding="utf-8")
 
-    # 5. Assemble portable, machine-readable review bundle (zero workstation paths!)
+    # 5. Direct baseline-vs-slower comparison & ranking excluding indeterminate/blocked candidates (R7!)
+    base_dnn = res_baseline["chains"]["DNN-SPEECH-FRAME"]
+    slow_dnn = res_slower["chains"]["DNN-SPEECH-FRAME"]
+    rest_dnn = res_restored["chains"]["DNN-SPEECH-FRAME"]
+    candidates_raw = [
+        ("baseline_dnn_4p0ms", res_baseline),
+        ("restored_dnn_4p0ms", res_restored),
+        ("boundary_dnn_6p0ms", res_boundary),
+        ("slower_dnn_6p5ms", res_slower),
+        ("missing_dnn_contribution", res_missing),
+        ("incompatible_pcm", res_incompat),
+    ]
+    passing_ranked: list[dict[str, Any]] = []
+    failing_candidates: list[dict[str, Any]] = []
+    excluded_candidates: list[dict[str, Any]] = []
+    for cid, res in candidates_raw:
+        dnn_c = res["chains"].get("DNN-SPEECH-FRAME") or {}
+        row = {
+            "candidate_id": cid,
+            "status": res["budget_status"],
+            "passed": res["passed"],
+            "dnn_total_ms": dnn_c.get("total_ms"),
+            "dnn_slack_ms": dnn_c.get("slack_ms"),
+            "federation_digest": res["federation_digest"],
+            "analysis_digest": res["analysis_digest"],
+        }
+        if res["budget_status"] in ("indeterminate", "blocked_by_boundary_contract"):
+            row["exclusion_reason"] = (
+                "Quarantined boundary contract (FED-002)"
+                if res["budget_status"] == "blocked_by_boundary_contract"
+                else "Indeterminate cross-boundary calculation"
+            )
+            excluded_candidates.append(row)
+        elif res["passed"]:
+            passing_ranked.append(row)
+        else:
+            row["violated_requirements"] = sorted(res["violated_requirements"])
+            failing_candidates.append(row)
+    passing_ranked.sort(key=lambda r: (-(r["dnn_slack_ms"] if r["dnn_slack_ms"] is not None else -1e9), r["candidate_id"]))
+
+    baseline_vs_slower_comparison = {
+        "calculation_policy": res_baseline["policy"],
+        "changed_contribution": {
+            "model_id": "subsys:neural_npu",
+            "element_id": NPU_NET_ACTION,
+            "field": "execution_time",
+            "baseline_raw": "2300 us",
+            "slower_raw": "4800 us",
+            "delta_ms": 2.5,
+        },
+        "provenance": {
+            "slower_workflow_run_id": slower_run["run_id"],
+            "slower_proposal_id": slower_receipt["proposal_id"],
+            "baseline_federation_digest": res_baseline["federation_digest"],
+            "slower_federation_digest": res_slower["federation_digest"],
+            "restored_federation_digest": res_restored["federation_digest"],
+            "baseline_analysis_digest": res_baseline["analysis_digest"],
+            "slower_analysis_digest": res_slower["analysis_digest"],
+        },
+        "end_to_end_delta": {
+            "baseline_ms": base_dnn["total_ms"],
+            "slower_ms": slow_dnn["total_ms"],
+            "restored_ms": rest_dnn["total_ms"],
+            "latency_delta_ms": round(float(slow_dnn["total_ms"]) - float(base_dnn["total_ms"]), 6),
+            "baseline_margin_ms": base_dnn["slack_ms"],
+            "slower_margin_ms": slow_dnn["slack_ms"],
+            "margin_delta_ms": round(float(slow_dnn["slack_ms"]) - float(base_dnn["slack_ms"]), 6),
+        },
+        "variant_eligibility_under_slower": {
+            "Essential": {"eligible": True, "affected_modes": [], "retained_modes": ["Everyday", "MVDR"]},
+            "Neural": {"eligible": False, "affected_modes": ["DNN"], "retained_modes": ["Everyday"]},
+            "Flex": {"eligible": False, "affected_modes": ["DNN"], "retained_modes": ["Everyday", "MVDR"]},
+        },
+        "preserved_baseline_constraints": {
+            "everyday_chain_ms": res_slower["chains"]["EVERYDAY-BYPASS-FRAME"]["total_ms"],
+            "mvdr_chain_ms": res_slower["chains"]["MVDR-SPEECH-FRAME"]["total_ms"],
+            "npu_resident_sram_kib": res_slower["mode_capacity"]["DNN"]["resident"]["ram_kib"],
+            "npu_active_scratch_kib": res_slower["mode_capacity"]["DNN"]["active_scratch"]["ram_kib"],
+            "npu_compute_mmac_s": res_slower["mode_capacity"]["DNN"]["active"]["compute_mmac_s"],
+        },
+        "recovery_verified": (
+            rest_dnn["total_ms"] == base_dnn["total_ms"]
+            and res_restored["federation_digest"] == res_baseline["federation_digest"]
+        ),
+        "candidate_ranking": {
+            "passing_ranked": passing_ranked,
+            "failing_candidates": failing_candidates,
+            "excluded_from_passing_ranking": excluded_candidates,
+        },
+    }
+
+    # 6. Assemble portable, machine-readable review bundle (zero workstation paths!)
+    audit_chain_rel = (npu_ws / "runs" / "audit-chain.jsonl").relative_to(output_dir).as_posix()
     review_bundle: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "scenario": "Hearing Aid Product Family — Federated Capella + SysML v2 Review Loop (SYS-11/12/13)",
         "frozen_input_manifest": {
             "capella_model_digest": res_baseline["model_digest"],
@@ -313,6 +543,7 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
             "restored_federation_digest": res_restored["federation_digest"],
             "subsystems_baseline_digests": res_baseline["budget_evaluation"]["input_digests"]["subsystems"],
             "subsystems_slower_digests": res_slower["budget_evaluation"]["input_digests"]["subsystems"],
+            "npu_evidence_digest": evidence.digest(npu_records),
         },
         "source_preservation": {
             "capella_reference_unchanged": ref_capella_before == ref_capella_after,
@@ -328,6 +559,7 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
             "incompatible_pcm_status": res_incompat["budget_status"],
             "incompatible_pcm_quarantined": res_incompat["quarantined_bindings"],
             "incompatible_pcm_findings": res_incompat["indeterminate_findings"],
+            "incompatible_explorer_strict_exit_code": explorer_exit_codes["explorer-incompatible"],
         },
         "acceptance_cases": {
             "baseline_dnn_4p0ms": {
@@ -347,6 +579,8 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
                 "everyday_chain": res_slower["chains"]["EVERYDAY-BYPASS-FRAME"],
                 "mvdr_chain": res_slower["chains"]["MVDR-SPEECH-FRAME"],
                 "violated_requirements": res_slower["violated_requirements"],
+                "indeterminate_requirements": res_slower["indeterminate_requirements"],
+                "review_only_requirements": res_slower["review_only_requirements"],
                 "affected_variants": res_slower["affected_variants"],
                 "unaffected_variants": res_slower["unaffected_variants"],
                 "decision": "REQ-TIME-01_predicted_violation",
@@ -354,6 +588,9 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
             "missing_dnn_contribution": {
                 "status": res_missing["budget_status"],
                 "dnn_chain": res_missing["chains"]["DNN-SPEECH-FRAME"],
+                "violated_requirements": res_missing["violated_requirements"],
+                "indeterminate_requirements": res_missing["indeterminate_requirements"],
+                "partial_result": res_missing["impact"]["partial_result"],
                 "indeterminate_findings": res_missing["indeterminate_findings"],
                 "decision": "cannot_establish_compliance",
             },
@@ -365,39 +602,33 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
                 "decision": "recovered_to_baseline",
             },
         },
+        "baseline_vs_slower_comparison": baseline_vs_slower_comparison,
         "impact_paths_slower_candidate": {
             "changed_element_id": res_slower["impact"]["changed_element_id"],
             "changed_model_id": res_slower["impact"]["changed_model_id"],
             "witness_paths": res_slower["impact"]["witness_paths"],
+            "missing_paths": res_slower["impact"]["missing_paths"],
             "affected_criteria": res_slower["impact"]["affected_criteria"],
             "evidence_separation_note": res_slower["impact"]["evidence_separation_note"],
         },
         "budget_contributions_slower": res_slower["budget_evaluation"]["contributions"],
-        "sysml_edit_receipts": {
-            "boundary_6ms": {
-                "proposal_id": boundary_receipt["proposal_id"],
-                "base_digest": boundary_receipt["base_digest"],
-                "after_digest": boundary_receipt["after_digest"],
-                "outcomes": boundary_receipt["outcomes"],
-            },
-            "slower_6p5ms": {
-                "proposal_id": slower_receipt["proposal_id"],
-                "base_digest": slower_receipt["base_digest"],
-                "after_digest": slower_receipt["after_digest"],
-                "outcomes": slower_receipt["outcomes"],
-                "semantic_diff_summary": slower_diff["summary"],
-            },
+        "audited_workflow_records": {
+            "audit_chain_path": audit_chain_rel,
+            "audit_chain_verified": audit_chain_check["passed"],
+            "audit_chain_entries": audit_chain_check["entries_checked"],
+            "boundary_6ms": _workflow_evidence_summary(output_dir, npu_ws, boundary_run, boundary_receipt),
+            "slower_6p5ms": _workflow_evidence_summary(output_dir, npu_ws, slower_run, slower_receipt),
             "restore_4ms": {
-                "proposal_id": restore_receipt["proposal_id"],
-                "base_digest": restore_receipt["base_digest"],
-                "after_digest": restore_receipt["after_digest"],
+                **_workflow_evidence_summary(output_dir, npu_ws, restore_run, restore_receipt),
                 "restored_to_base_digest": restore_receipt["after_digest"] == npu_base_digest,
             },
         },
         "artifacts": {
             "explorer_baseline": "explorer-baseline/index.html",
             "explorer_slower": "explorer-slower/index.html",
+            "explorer_incompatible": "explorer-incompatible/index.html",
             "federation_report_slower": "explorer-slower/federation-report.json",
+            "federation_report_incompatible": "explorer-incompatible/federation-report.json",
         },
         "verification_status": {
             "static_lint_baseline": f"{res_baseline['lint_score']}/100 (Grade {res_baseline['lint_grade']})",
@@ -446,9 +677,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  Baseline DNN:  {cases['baseline_dnn_4p0ms']['dnn_chain']['total_ms']} ms (margin {cases['baseline_dnn_4p0ms']['dnn_chain']['slack_ms']:+} ms)")
         print(f"  Boundary DNN:  {cases['boundary_dnn_6p0ms']['dnn_chain']['total_ms']} ms (margin {cases['boundary_dnn_6p0ms']['dnn_chain']['slack_ms']:+} ms)")
         print(f"  Slower DNN:    {cases['slower_dnn_6p5ms']['dnn_chain']['total_ms']} ms (margin {cases['slower_dnn_6p5ms']['dnn_chain']['slack_ms']:+} ms) -> {sorted(cases['slower_dnn_6p5ms']['violated_requirements'])}")
-        print(f"  Missing DNN:   status={cases['missing_dnn_contribution']['status']} (total={cases['missing_dnn_contribution']['dnn_chain']['total_ms']})")
-        print(f"  Incompat PCM:  status={bundle['binding_diagnostics']['incompatible_pcm_status']}")
+        print(f"  Missing DNN:   status={cases['missing_dnn_contribution']['status']} (violated={sorted(cases['missing_dnn_contribution']['violated_requirements'])}, indeterminate={sorted(cases['missing_dnn_contribution']['indeterminate_requirements'])})")
+        print(f"  Incompat PCM:  status={bundle['binding_diagnostics']['incompatible_pcm_status']} (explorer_strict_rc={bundle['binding_diagnostics']['incompatible_explorer_strict_exit_code']})")
         print(f"  Restored DNN:  {cases['restored_dnn_4p0ms']['dnn_chain']['total_ms']} ms (digest match={cases['restored_dnn_4p0ms']['federation_digest_matches_baseline']})")
+        print(f"  Audited runs:  3 (audit chain verified={bundle['audited_workflow_records']['audit_chain_verified']})")
         print(f"  Sources preserved: {bundle['source_preservation']['all_sources_preserved']}")
     return 0
 

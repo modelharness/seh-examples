@@ -1,6 +1,74 @@
 {
   "schema_version": 1,
+  "coverage_mode": "strict",
   "description": "Versioned cross-boundary budget mapping from SysML v2 Audio DSP and Neural NPU subsystems into Capella PA co-design functions.",
+  "declared_modes": [
+    "Everyday",
+    "MVDR",
+    "DNN"
+  ],
+  "mode_chains": {
+    "Everyday": "EVERYDAY-BYPASS-FRAME",
+    "MVDR": "MVDR-SPEECH-FRAME",
+    "DNN": "DNN-SPEECH-FRAME"
+  },
+  "metric_requirements": {
+    "wcet_ms": [
+      "REQ-TIME-01"
+    ],
+    "compute_mmac_s": [
+      "REQ-RES-01"
+    ],
+    "ram_kib": [
+      "REQ-RES-01"
+    ]
+  },
+  "required_coverage": [
+    {
+      "system_element_id": "ea5cfb1f-d08a-551c-8aec-6d778eb2a462",
+      "metric": "wcet_ms",
+      "mode": "DNN",
+      "required_contributors": [
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-features",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-net",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:neural_npu",
+          "element_id": "ha-npu-act-post",
+          "field": "execution_time"
+        }
+      ]
+    },
+    {
+      "system_element_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "metric": "wcet_ms",
+      "mode": "MVDR",
+      "required_contributors": [
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-cov",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-mvdr",
+          "field": "execution_time"
+        },
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-filter",
+          "field": "execution_time"
+        }
+      ]
+    }
+  ],
   "mappings": [
     {
       "id": "HA-MAP-NPU-LATENCY",
@@ -90,6 +158,45 @@
           "model_id": "subsys:audio_dsp",
           "element_id": "ha-dsp-act-filter",
           "field": "execution_time"
+        }
+      ]
+    },
+    {
+      "id": "HA-MAP-DSP-MVDR-COMPUTE",
+      "system_element_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "metric": "compute_mmac_s",
+      "target_unit": "MMAC/s",
+      "mode": "MVDR",
+      "scope": "active",
+      "aggregation": "replace_sum",
+      "contributions": [
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-mvdr",
+          "field": "compute_load"
+        }
+      ]
+    },
+    {
+      "id": "HA-MAP-DSP-MVDR-SRAM",
+      "system_element_id": "4d5574bf-7359-5cbc-b09c-68db09c90e79",
+      "metric": "ram_kib",
+      "target_unit": "KiB",
+      "mode": "MVDR",
+      "scope": "resident_plus_active",
+      "aggregation": "replace_sum",
+      "contributions": [
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-mvdr",
+          "field": "resident_sram",
+          "scope": "resident"
+        },
+        {
+          "model_id": "subsys:audio_dsp",
+          "element_id": "ha-dsp-act-mvdr",
+          "field": "active_scratch",
+          "scope": "active_scratch"
         }
       ]
     }
