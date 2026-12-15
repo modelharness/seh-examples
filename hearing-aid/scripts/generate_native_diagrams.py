@@ -10,15 +10,22 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import shutil
 import tempfile
+from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid5
 
 import capellambse
-
-from seh import architecture, changes, diagrams, evidence, inspection, lifecycle, workflow
+from seh import (
+    architecture,
+    changes,
+    diagrams,
+    evidence,
+    inspection,
+    lifecycle,
+    workflow,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 HA_ROOT = REPO / "hearing-aid"

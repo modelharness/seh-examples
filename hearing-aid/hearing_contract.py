@@ -13,11 +13,11 @@ Covers Stage A software verification (no acoustic/clinical claims):
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
 import hashlib
 import json
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 from math import isfinite
-from typing import Callable
 
 
 @dataclass(frozen=True)
@@ -35,8 +35,8 @@ class FittingProfile:
     checksum: str
 
     @staticmethod
-    def create(version: int, gain: float, ceiling: float) -> "FittingProfile":
-        payload = f"{version}:{gain:.6f}:{ceiling:.6f}".encode("utf-8")
+    def create(version: int, gain: float, ceiling: float) -> FittingProfile:
+        payload = f"{version}:{gain:.6f}:{ceiling:.6f}".encode()
         return FittingProfile(version=version, gain=gain, ceiling=ceiling, checksum=hashlib.sha256(payload).hexdigest())
 
     def valid(self) -> bool:
@@ -44,7 +44,7 @@ class FittingProfile:
             return False
         if not (isfinite(self.ceiling) and 0.0 < self.ceiling <= 1.0):
             return False
-        payload = f"{self.version}:{self.gain:.6f}:{self.ceiling:.6f}".encode("utf-8")
+        payload = f"{self.version}:{self.gain:.6f}:{self.ceiling:.6f}".encode()
         return self.checksum == hashlib.sha256(payload).hexdigest()
 
 

@@ -21,12 +21,12 @@ directory without modifying the shipped reference model:
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import shutil
 import sys
 import tempfile
+from datetime import UTC, datetime
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -206,7 +206,7 @@ def run_showcase(stage: Path) -> dict[str, Any]:
     ev_digest = evidence.digest(alt_c_records)
     crit_map = verification.criteria(alt_c_records)
     recorded_files: list[Path] = []
-    executed_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    executed_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     by_req = contract["by_requirement"]
     assert isinstance(by_req, dict)

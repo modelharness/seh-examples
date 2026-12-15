@@ -22,14 +22,13 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import shutil
 import tempfile
+from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid5
 
 import capellambse
-
 from seh import (
     architecture,
     budgets,
@@ -1054,26 +1053,36 @@ def build_showcase(target_root: Path, *, capella: Path | None = None, force: boo
             anchors: list[str] = []
             affected: set[str] = set()
 
-            def add(op_key: str, scope_tags: str, action: str, **fields: Any) -> str:
-                op_id = f"OP-{layer}-{op_key}"
+            def add(
+                op_key: str,
+                scope_tags: str,
+                action: str,
+                _layer: str = layer,
+                _ops: list[dict[str, Any]] = ops,
+                _bindings: dict[str, list[str]] = bindings,
+                _affected: set[str] = affected,
+                _records: dict[str, Any] = records,
+                **fields: Any,
+            ) -> str:
+                op_id = f"OP-{_layer}-{op_key}"
                 req_ids = expand_scope(scope_tags)
-                bindings[op_id] = req_ids
-                ops.append({"id": op_id, "action": action, **fields})
+                _bindings[op_id] = req_ids
+                _ops.append({"id": op_id, "action": action, **fields})
                 for fname, val in fields.items():
                     vals = val if isinstance(val, list) else [val]
                     for uid in vals:
-                        if (fname.endswith("_id") or fname.endswith("_ids")) and isinstance(uid, str) and not uid.startswith("@"):
-                            affected.add(uid)
+                        if fname.endswith(("_id", "_ids")) and isinstance(uid, str) and not uid.startswith("@"):
+                            _affected.add(uid)
                             for rid in req_ids:
-                                if not any(x["record_id"] == rid and x["model_id"] == uid for x in records["links"]):
-                                    records["links"].append(
+                                if not any(x["record_id"] == rid and x["model_id"] == uid for x in _records["links"]):
+                                    _records["links"].append(
                                         {
-                                            "id": f"LINK-HA-{len(records['links']) + 1:03d}",
+                                            "id": f"LINK-HA-{len(_records['links']) + 1:03d}",
                                             "status": "draft",
                                             "record_id": rid,
                                             "model_id": uid,
                                             "relation": "placement",
-                                            "rationale": f"Model anchor {layer} {fname} for {op_id}.",
+                                            "rationale": f"Model anchor {_layer} {fname} for {op_id}.",
                                         }
                                     )
                 return "@" + op_id

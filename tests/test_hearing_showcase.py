@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 from seh import alternatives, codesign, evidence, icd, inspection, linter, viewpoints
 
@@ -95,6 +95,7 @@ def test_full_showcase_pipeline_diff_direction_cr001_costs_and_verification(tmp_
         [sys.executable, str(HA_ROOT / "scripts/run_demo.py"), "--output", str(out)],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert overwrite.returncode != 0
 
@@ -146,5 +147,5 @@ def test_full_showcase_pipeline_diff_direction_cr001_costs_and_verification(tmp_
         assert scripts
         js_file = tmp_path / "explorer_check.mjs"
         js_file.write_text(max(scripts, key=len), encoding="utf-8")
-        chk = subprocess.run([node, "--check", str(js_file)], capture_output=True, text=True)
+        chk = subprocess.run([node, "--check", str(js_file)], capture_output=True, text=True, check=False)
         assert chk.returncode == 0, f"Explorer JS syntax error: {chk.stderr}"
