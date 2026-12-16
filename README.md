@@ -50,7 +50,7 @@ A concise, industrial-style digital hearing aid platform demonstrating the full 
 
 ## 5-Minute Guided Tour
 
-Requires **Python 3.13**. No Eclipse Capella installation is needed to run the entire walkthrough and explore every view (`requirements.txt` installs the pinned, tested `modelharness/seh@c022363` core release along with `pytest` and `ruff`).
+Requires **Python 3.13**. No Eclipse Capella installation is needed to run the entire walkthrough and explore every view (`requirements.txt` installs the pinned, tested `modelharness/seh@1010314` core release along with `pytest` and `ruff`).
 
 **Windows PowerShell**
 ```powershell

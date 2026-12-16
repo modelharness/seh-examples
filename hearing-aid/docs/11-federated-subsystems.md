@@ -15,7 +15,7 @@ and two versioned SysML v2 subsystem models:
 
 ## Compatible Core Revision & Installation
 
-The federated showcase is pinned and verified against `modelharness/seh@c022363`
+The federated showcase is pinned and verified against `modelharness/seh@1010314`
 (Python `3.13`, `capellambse == 0.8.1`), which includes Milestone 1 (`INT-01..INT-03`),
 Milestone 2 (`SYS-11..SYS-13`), R1–R7 integrity gates, per-mode multi-node capacity evaluation,
 and clean-room **KerML Phase A + B** (SI/ISQ dimensional algebra, `:>`/`:>>` inheritance,
