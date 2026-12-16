@@ -4,9 +4,9 @@ This opt-in extension demonstrates **cross-model systems engineering** across th
 Hearing Aid Product Family Capella reference model (`2139d45547fb3d48033e518adc125dfed6fdb6129968757aa7db91aed7bebeca`)
 and two versioned SysML v2 subsystem models:
 
-| Subsystem ID | SysML v2 Source | Refines Capella PA Node | Bound Capella PA Ports |
+| Subsystem ID | SysML v2 / KerML Source | Refines Capella PA Node | Bound Capella PA Ports |
 |---|---|---|---|
-| `subsys:audio_dsp` | `federation/subsystems/audio_dsp/audio_dsp.sysml` | `Audio DSP` (`99920ecc-fd3c-5707-b91a-d5b7877462db`) | `d93b2ca6-d3de-4762-b313-6ac32f7dfe0c` (`AudioFrame`), `e4f9f8ee-37a4-4a01-b264-0e7c1f34649a` (`CompensatedAudio`) |
+| `subsys:audio_dsp` | `federation/subsystems/audio_dsp/{dsp_types.kerml, audio_dsp.sysml}` *(also verified as `.kpar` archive)* | `Audio DSP` (`99920ecc-fd3c-5707-b91a-d5b7877462db`) | `d93b2ca6-d3de-4762-b313-6ac32f7dfe0c` (`AlignedAudioFrame :> AudioFrame`), `e4f9f8ee-37a4-4a01-b264-0e7c1f34649a` (`CompensatedAudio`) |
 | `subsys:neural_npu` | `federation/subsystems/neural_npu/neural_npu.sysml` | `Neural Accelerator (NPU)` (`bd0d6f2c-eb8c-574b-86d2-76acbda569b8`) | `ac00f6bb-1f54-4f8b-8b33-8b50c555d628` (`AudioFrame`), `28ac16de-03df-4162-8bb0-3dd743b6b1be` (`EnhancedCandidate`) |
 
 > **Reference preservation:** The original Capella model (`hearing-aid/model/`), `config/model.toml`,
@@ -15,9 +15,11 @@ and two versioned SysML v2 subsystem models:
 
 ## Compatible Core Revision & Installation
 
-The federated showcase is pinned and verified against `modelharness/seh@bbfacf2`
+The federated showcase is pinned and verified against `modelharness/seh@c022363`
 (Python `3.13`, `capellambse == 0.8.1`), which includes Milestone 1 (`INT-01..INT-03`),
-Milestone 2 (`SYS-11..SYS-13`), R1–R7 integrity gates, and per-mode multi-node capacity evaluation.
+Milestone 2 (`SYS-11..SYS-13`), R1–R7 integrity gates, per-mode multi-node capacity evaluation,
+and clean-room **KerML Phase A + B** (SI/ISQ dimensional algebra, `:>`/`:>>` inheritance,
+subtype-aware `FED-002`, `.kpar` archive mounts, and safe `calc` / `assert constraint` evaluation).
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -39,7 +41,8 @@ The runner:
 2. Replaces Capella's `Estimate neural speech mask` (`ea5cfb1f-d08a-551c-8aec-6d778eb2a462`) `4.0 ms` estimate with the sum of three sequential SysML v2 steps (`1200 us + 2300 us + 500 us = 4.0 ms`), preserving both `0.4 ms` NPU interconnect traversals once and the remaining `4.0 ms` of the chain (`8.0 ms` total, reconciled per-product against `hearing-aid-budget-v2.json`).
 3. Executes all three NPU timing edits (`boundary-6ms`, `slower-6p5ms`, `restored-4ms`) through SEH's **evidence-bound `workflow.run`** path (`needs/npu-evidence.json`, `REQ-TIME-01`, `runs/*/run.json`, `runs/audit-chain.jsonl`, `explanation.md`, recoverable `checkpoint/`, `"mode": "audited_engineering"`, and `human_review.status == "pending"`).
 4. Runs negative controls for missing DNN contribution (`indeterminate`, zero `violated_requirements`, `partial_result=True`) and incompatible boundary PCM item (`LegacyPcmStream` vs `AudioFrame`, triggering `FED-002` quarantine, stopping dependent calculations via `FB-001`, and failing `seh explore --strict` with exit code `1`).
-5. Publishes interactive offline Explorer HTML bundles (`explorer-baseline/index.html`, `explorer-slower/index.html`, `explorer-incompatible/index.html`) with an accessible `Federation` table view and a machine-readable `review-bundle.json` containing a direct baseline-vs-slower comparison and candidate ranking (excluding indeterminate/blocked candidates).
+5. Publishes interactive offline Explorer HTML bundles (`explorer-baseline/index.html`, `explorer-slower/index.html`, `explorer-incompatible/index.html`) with an accessible `Federation` table view and a machine-readable `review-bundle.json` containing a direct baseline-vs-slower comparison, candidate ranking (excluding indeterminate/blocked candidates), and a `kerml_showcase` verification summary.
+6. Verifies **KerML Phase A + B** end-to-end: multi-file `.kerml` + `.sysml` resolution (`dsp_types.kerml`), subtype-aware `FED-002` (`AlignedAudioFrame :> AudioFrame` accepted with `subtype_match: true`), inherited parametric formula `mvdr_active_power = StagePowerMw(1.2 [V], 1.5 [mA]) = 1.8 [mW]`, in-model `calc` latency totals (`1.8 ms` DSP, `4.0 ms -> 6.5 ms` NPU) and `assert constraint` checks, plus deterministic `.kpar` archive mounting (`audio_dsp.kpar`) with loose-file parity and `verify_frozen_bundle` drift detection.
 
 ## Expected Quantitative Results (Synthetic Engineering Estimates)
 

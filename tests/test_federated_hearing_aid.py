@@ -170,6 +170,25 @@ def test_federated_hearing_aid_six_case_audited_loop_comparison_and_browser(tmp_
     assert failing_ids == {"slower_dnn_6p5ms"}
     assert not (passing_ids & excluded_ids)
 
+    # KerML Phase A + B showcase assertions (.kerml + .kpar mount, subtype FED-002, calc & assert constraints)
+    kerml = bundle["kerml_showcase"]
+    assert kerml["multifile_kerml_sources"] == ["audio_dsp.sysml", "dsp_types.kerml"]
+    assert kerml["kpar_checksums_verified"] is True
+    assert kerml["kpar_parity_with_loose_files"] is True
+    assert kerml["kpar_drift_pre_check_passed"] is True
+    assert kerml["kpar_drift_detected"] is True
+    assert kerml["subtype_boundary_verified"] is True
+    assert kerml["dsp_derived_power_mw"] == pytest.approx(1.8)
+    assert kerml["dsp_derived_power_unit"] == "mW"
+    assert kerml["dsp_calc_latency_ms"] == pytest.approx(1.8)
+    assert kerml["npu_calc_latency_baseline_ms"] == pytest.approx(4.0)
+    assert kerml["npu_calc_latency_slower_ms"] == pytest.approx(6.5)
+    assert kerml["npu_stage_target_baseline"] == "passed"
+    assert kerml["npu_stage_target_slower"] == "failed"
+    assert all(
+        c["status"] == "passed" for c in kerml["baseline_subsystem_constraints"] if c["asserted"]
+    )
+
     # Verify review-bundle.json contains zero private workstation paths
     bundle_text = (out_dir / "review-bundle.json").read_text(encoding="utf-8")
     for forbidden in ("C:\\Work", "C:/Work", "Users\\pm", "Users/pm", "p.mannerheim"):

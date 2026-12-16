@@ -1,5 +1,9 @@
 package NeuralNPUSubsystem {
-    doc /* Opt-in SysML v2 subsystem refining the Capella Neural Accelerator (NPU) PA node (bd0d6f2c-eb8c-574b-86d2-76acbda569b8). */
+    doc /* Opt-in SysML v2 / KerML subsystem refining the Capella Neural Accelerator (NPU) PA node (bd0d6f2c-eb8c-574b-86d2-76acbda569b8). */
+
+    private import ScalarValues::*;
+    private import ISQ::*;
+    private import SI::*;
 
     item def AudioFrame;
     item def EnhancedCandidate;
@@ -44,6 +48,22 @@ package NeuralNPUSubsystem {
             doc /* Apply estimated speech mask and inverse STFT synthesis. */
             attribute execution_time = 500 [us];
         }
+    }
+
+    calc npuTotalLatency {
+        return (neuralAcceleratorCore.extractFeatures.execution_time
+            + neuralAcceleratorCore.runQuantizedNet.execution_time
+            + neuralAcceleratorCore.applyMaskPost.execution_time) [ms];
+    }
+
+    assert constraint npuMemoryCap {
+        neuralAcceleratorCore.runQuantizedNet.resident_weights_sram
+            + neuralAcceleratorCore.runQuantizedNet.active_scratch_sram <= 512 [KiB]
+    }
+
+    // Advisory stage target (evaluates to passed at <= 6.0 ms, failed at 6.5 ms without blocking experimental workflow edits)
+    constraint npuStageTarget {
+        npuTotalLatency <= 6.0 [ms]
     }
 
     requirement <'NPU-TIME-01'> npuInferenceLatency {

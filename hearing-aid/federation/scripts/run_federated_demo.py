@@ -31,7 +31,8 @@ from seh import (
     provenance,
     workflow,
 )
-from seh.backends import load_federated_bundle
+from seh.backends import load_federated_bundle, verify_frozen_bundle
+from seh.backends.sysmlv2 import create_kpar, verify_kpar
 from seh.backends.sysmlv2.backend import hashes as sysml_hashes
 from seh.inspection import InspectionError
 
@@ -62,8 +63,9 @@ def _stage_federated_copy(
     *,
     npu_sysml_override: Path | None = None,
     incompatible_npu_contract: bool = False,
+    mount_dsp_as_kpar: bool = False,
 ) -> Path:
-    """Create a complete isolated copy of Hearing Aid with opt-in SysML v2 mounts."""
+    """Create a complete isolated copy of Hearing Aid with opt-in SysML v2 / KerML mounts."""
     if dest.exists():
         raise FileExistsError(f"Staging directory already exists: {dest}")
     for sub in ("model", "config", "needs", "decisions"):
@@ -73,6 +75,19 @@ def _stage_federated_copy(
 
     if npu_sysml_override is not None:
         shutil.copy2(npu_sysml_override, dest / "federation" / "subsystems" / "neural_npu" / "neural_npu.sysml")
+
+    dsp_entrypoint = "federation/subsystems/audio_dsp/audio_dsp.sysml"
+    if mount_dsp_as_kpar:
+        kpar_path = dest / "federation" / "subsystems" / "audio_dsp.kpar"
+        create_kpar(
+            dest / "federation" / "subsystems" / "audio_dsp",
+            kpar_path,
+            name="hearing-aid-audio-dsp",
+            version="1.0.0",
+            description="Hearing Aid Audio DSP KerML/SysML v2 subsystem archive",
+        )
+        shutil.rmtree(dest / "federation" / "subsystems" / "audio_dsp")
+        dsp_entrypoint = "federation/subsystems/audio_dsp.kpar"
 
     npu_contract = (
         "federation/config/npu-boundary-incompatible.json"
@@ -84,7 +99,7 @@ def _stage_federated_copy(
         "\n[[subsystems]]\n"
         'id = "audio_dsp"\n'
         'backend = "sysmlv2"\n'
-        'entrypoint = "federation/subsystems/audio_dsp/audio_dsp.sysml"\n'
+        f'entrypoint = "{dsp_entrypoint}"\n'
         'boundary_contract = "federation/config/dsp-boundary.json"\n'
         "\n[[subsystems]]\n"
         'id = "neural_npu"\n'
@@ -395,6 +410,75 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
     res_incompat = _evaluate_case(case_incompat_dir)
     res_restored = _evaluate_case(case_restored_dir)
 
+    # 2b. KerML Phase A + B showcase verification: .kpar mount parity, subtype FED-002,
+    # derived calc formulas, assert constraints, and .kpar frozen-bundle drift detection!
+    case_kpar_dir = _stage_federated_copy(output_dir / "case-kpar-mount", mount_dsp_as_kpar=True)
+    kpar_file = case_kpar_dir / "federation" / "subsystems" / "audio_dsp.kpar"
+    kpar_check = verify_kpar(kpar_file)
+    res_kpar = _evaluate_case(case_kpar_dir)
+    kpar_records = json.loads((case_kpar_dir / "needs" / "hearing-aid.json").read_text(encoding="utf-8"))
+    kpar_bundle = load_federated_bundle(case_kpar_dir, records=kpar_records)
+    dsp_in_links = [r for r in kpar_bundle.composed_graph.relations if r["id"] == "HA-BIND-DSP-IN"]
+    dsp_core_el = kpar_bundle.subsystem_graphs["subsys:audio_dsp"].elements["ha-dsp-core"]
+    dsp_calc_el = kpar_bundle.subsystem_graphs["subsys:audio_dsp"].elements["AudioDSPSubsystem::mvdrStageLatency"]
+    base_bundle = load_federated_bundle(case_baseline_dir, records=kpar_records)
+    slow_bundle = load_federated_bundle(case_slower_dir, records=kpar_records)
+    npu_calc_base = base_bundle.subsystem_graphs["subsys:neural_npu"].elements["NeuralNPUSubsystem::npuTotalLatency"]
+    npu_calc_slow = slow_bundle.subsystem_graphs["subsys:neural_npu"].elements["NeuralNPUSubsystem::npuTotalLatency"]
+    npu_tgt_base = base_bundle.subsystem_graphs["subsys:neural_npu"].elements["NeuralNPUSubsystem::npuStageTarget"]
+    npu_tgt_slow = slow_bundle.subsystem_graphs["subsys:neural_npu"].elements["NeuralNPUSubsystem::npuStageTarget"]
+
+    # Verify .kpar frozen-bundle drift detection on a dedicated copy of the .kpar mount
+    kpar_drift_dir = _stage_federated_copy(output_dir / "case-kpar-drift-check", mount_dsp_as_kpar=True)
+    kpar_drift_bundle = load_federated_bundle(kpar_drift_dir, records=kpar_records)
+    kpar_pre_drift = verify_frozen_bundle(kpar_drift_dir, kpar_drift_bundle, records=kpar_records)
+    alt_dsp_src = output_dir / "_kpar_drift_src"
+    shutil.copytree(FED_ROOT / "subsystems" / "audio_dsp", alt_dsp_src)
+    (alt_dsp_src / "audio_dsp.sysml").write_text(
+        (alt_dsp_src / "audio_dsp.sysml").read_text(encoding="utf-8").replace("1.5 [mA]", "1.6 [mA]"),
+        encoding="utf-8",
+    )
+    create_kpar(
+        alt_dsp_src,
+        kpar_drift_dir / "federation" / "subsystems" / "audio_dsp.kpar",
+        name="hearing-aid-audio-dsp",
+        version="1.0.1",
+    )
+    kpar_post_drift = verify_frozen_bundle(kpar_drift_dir, kpar_drift_bundle, records=kpar_records)
+    shutil.rmtree(alt_dsp_src)
+
+    kerml_showcase = {
+        "multifile_kerml_sources": list(kpar_check["source_files"]),
+        "kpar_archive_name": kpar_check["name"],
+        "kpar_archive_sha256": kpar_check["archive_sha256"],
+        "kpar_checksums_verified": kpar_check["checksums_verified"],
+        "kpar_parity_with_loose_files": (
+            res_kpar["passed"] == res_baseline["passed"]
+            and res_kpar["chains"]["DNN-SPEECH-FRAME"]["total_ms"] == res_baseline["chains"]["DNN-SPEECH-FRAME"]["total_ms"]
+            and res_kpar["chains"]["MVDR-SPEECH-FRAME"]["total_ms"] == res_baseline["chains"]["MVDR-SPEECH-FRAME"]["total_ms"]
+        ),
+        "kpar_drift_pre_check_passed": kpar_pre_drift["passed"],
+        "kpar_drift_detected": (
+            not kpar_post_drift["passed"]
+            and "federation/subsystems/audio_dsp.kpar" in kpar_post_drift["changed_files"]
+        ),
+        "subtype_boundary_verified": bool(
+            dsp_in_links
+            and dsp_in_links[0]["attributes"].get("subtype_match") is True
+            and dsp_in_links[0]["attributes"].get("item_type") == "AlignedAudioFrame"
+            and dsp_in_links[0]["attributes"].get("expected_item_type") == "AudioFrame"
+        ),
+        "dsp_derived_power_mw": dsp_core_el["attributes"].get("mvdr_active_power"),
+        "dsp_derived_power_unit": (dsp_core_el["attributes"].get("_units") or {}).get("mvdr_active_power"),
+        "dsp_derived_power_expression": (dsp_core_el["attributes"].get("_expressions") or {}).get("mvdr_active_power"),
+        "dsp_calc_latency_ms": dsp_calc_el["attributes"].get("result"),
+        "npu_calc_latency_baseline_ms": npu_calc_base["attributes"].get("result"),
+        "npu_calc_latency_slower_ms": npu_calc_slow["attributes"].get("result"),
+        "npu_stage_target_baseline": npu_tgt_base["attributes"].get("constraint_status"),
+        "npu_stage_target_slower": npu_tgt_slow["attributes"].get("constraint_status"),
+        "baseline_subsystem_constraints": res_baseline["budget_evaluation"].get("subsystem_constraints", []),
+    }
+
     # 3. Generate interactive Explorer bundles (baseline, slower, AND blocked incompatible contract!)
     explorer_exit_codes: dict[str, int] = {}
     for label, cdir, strict in (
@@ -615,6 +699,7 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
             "evidence_separation_note": res_slower["impact"]["evidence_separation_note"],
         },
         "budget_contributions_slower": res_slower["budget_evaluation"]["contributions"],
+        "kerml_showcase": kerml_showcase,
         "audited_workflow_records": {
             "audit_chain_path": audit_chain_rel,
             "audit_chain_verified": audit_chain_check["passed"],
