@@ -189,6 +189,24 @@ def test_federated_hearing_aid_six_case_audited_loop_comparison_and_browser(tmp_
         c["status"] == "passed" for c in kerml["baseline_subsystem_constraints"] if c["asserted"]
     )
 
+    # Phase F showcase assertions: Pareto frontier, 4 deterministic sweeps, and scoped federated gating!
+    pf = bundle["phase_f_trade_summary"]
+    assert pf["candidate_count"] == 12
+    assert len(pf["baseline_pareto_frontier"]) == 3
+    assert pf["baseline_profile_leaders"]["Neural access"] == ["Neural / Larger cell / Base RAM"]
+    assert pf["slower_neural_access_status"] == "no_feasible_option"
+    assert pf["slower_profile_leaders"]["Affordability"] == ["Essential / Base cell / Base RAM"]
+    assert pf["incompatible_all_profiles_ineligible"] is True
+    assert pf["sweep_ids"] == [
+        "neural-dnn-duty-share",
+        "dnn-latency-margin",
+        "battery-cell-energy",
+        "dnn-scratch-sram",
+    ]
+    assert pf["neural_dnn_share_first_infeasible"]["sample_value"] == pytest.approx(55.0)
+    assert pf["neural_dnn_share_first_infeasible"]["last_feasible_value"] == pytest.approx(50.0)
+    assert (out_dir / "explorer-baseline" / "trade-report.md").is_file()
+
     # Verify review-bundle.json contains zero private workstation paths
     bundle_text = (out_dir / "review-bundle.json").read_text(encoding="utf-8")
     for forbidden in ("C:\\Work", "C:/Work", "Users\\pm", "Users/pm", "p.mannerheim"):
@@ -235,6 +253,13 @@ def test_federated_hearing_aid_headless_browser_dom_utf8(tmp_path: Path) -> None
     assert "ENGINEERING ASSESSMENT: BLOCKED" in dom_blk
     assert "Quarantined boundary contracts" in dom_blk
     assert "FED-002" in dom_blk
+
+    dom_trade = _render_dom_headless(
+        browser, out_dir / "explorer-baseline" / "index.html", "Trade%20study", tmp_path, "trade"
+    )
+    assert "Pareto frontier" in dom_trade
+    assert "Deterministic sensitivity sweeps" in dom_trade
+    assert "Neural DNN duty share" in dom_trade
 
 
 def test_p2_review_probes_converted_to_mandatory_assertions(tmp_path: Path) -> None:

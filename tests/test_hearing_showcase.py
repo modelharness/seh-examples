@@ -133,9 +133,17 @@ def test_full_showcase_pipeline_diff_direction_cr001_costs_and_verification(tmp_
     assert vplan["requirements"]["REQ-FIT-01"] == "not_run"
     assert vplan["requirements"]["REQ-TIME-01"] == "not_run"
 
-    # Trade study & ICD & ReqIF artifacts present
+    # Trade study (Phase F Pareto + 4 deterministic sweeps) & ICD & ReqIF artifacts present
     trade = json.loads((exp / "trade-report.json").read_text(encoding="utf-8"))
     assert len(trade["candidates"]) == 12
+    assert (exp / "trade-report.md").exists()
+    assert len(trade["pareto"]["frontier_ids"]) == 3
+    assert len(trade["sensitivity_sweeps"]) == 4
+    sw_share = next(sw for sw in trade["sensitivity_sweeps"] if sw["id"] == "neural-dnn-duty-share")
+    assert sw_share["first_infeasible_points"]["Neural / Base cell / Base RAM"]["sample_value"] == 55.0
+    assert sw_share["first_infeasible_points"]["Neural / Base cell / Base RAM"]["last_feasible_value"] == 50.0
+    sw_lat = next(sw for sw in trade["sensitivity_sweeps"] if sw["id"] == "dnn-latency-margin")
+    assert sw_lat["first_infeasible_points"]["Neural / Larger cell / Base RAM"]["sample_value"] == 10.5
     assert (out / "reports/icd/ICD.md").exists()
     assert (out / "reports/hearing-aid.reqif").exists()
 

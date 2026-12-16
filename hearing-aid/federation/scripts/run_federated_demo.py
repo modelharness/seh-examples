@@ -496,6 +496,8 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
             "config/variants.json",
             "--budgets",
             "decisions/hearing-aid-budget-v2.json",
+            "--trade-offs",
+            "decisions/hearing-aid-trade-v2.json",
             "--resources",
             "decisions/hearing-aid-resources.json",
             "--mapping",
@@ -515,6 +517,33 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
         if label == "explorer-incompatible" and rc == 0:
             raise RuntimeError("Incompatible PCM Explorer unexpectedly passed under --strict!")
         shutil.copytree(cdir / "reports" / label, output_dir / label)
+
+    # 3b. Extract Phase F constraint-aware trade, Pareto, and sweep summary across all 3 Explorer snapshots
+    trade_base = json.loads((output_dir / "explorer-baseline" / "trade-report.json").read_text(encoding="utf-8"))
+    trade_slow = json.loads((output_dir / "explorer-slower" / "trade-report.json").read_text(encoding="utf-8"))
+    trade_incompat = json.loads((output_dir / "explorer-incompatible" / "trade-report.json").read_text(encoding="utf-8"))
+    phase_f_trade_summary = {
+        "candidate_count": len(trade_base["candidates"]),
+        "baseline_replay_digest": trade_base["replay_digest"],
+        "baseline_pareto_frontier": trade_base["pareto"]["frontier_ids"],
+        "baseline_profile_leaders": {k: v["leading_candidates"] for k, v in trade_base["profiles"].items()},
+        "slower_profile_leaders": {k: v["leading_candidates"] for k, v in trade_slow["profiles"].items()},
+        "slower_neural_access_status": trade_slow["profiles"]["Neural access"]["status"],
+        "incompatible_all_profiles_ineligible": all(
+            v["status"] == "no_feasible_option" for v in trade_incompat["profiles"].values()
+        ),
+        "sweep_ids": [sw["id"] for sw in trade_base.get("sensitivity_sweeps", [])],
+        "neural_dnn_share_first_infeasible": (
+            next(
+                (
+                    sw["first_infeasible_points"].get("Neural / Base cell / Base RAM")
+                    for sw in trade_base.get("sensitivity_sweeps", [])
+                    if sw["id"] == "neural-dnn-duty-share"
+                ),
+                None,
+            )
+        ),
+    }
 
     # 4. Verify reference files stayed 100% immutable
     ref_capella_after = _dir_sha256_manifest(EXAMPLE_ROOT / "model")
@@ -700,6 +729,7 @@ def run_demo(output_dir: Path) -> dict[str, Any]:
         },
         "budget_contributions_slower": res_slower["budget_evaluation"]["contributions"],
         "kerml_showcase": kerml_showcase,
+        "phase_f_trade_summary": phase_f_trade_summary,
         "audited_workflow_records": {
             "audit_chain_path": audit_chain_rel,
             "audit_chain_verified": audit_chain_check["passed"],

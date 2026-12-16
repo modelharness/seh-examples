@@ -15,7 +15,7 @@ and two versioned SysML v2 subsystem models:
 
 ## Compatible Core Revision & Installation
 
-The federated showcase is pinned and verified against `modelharness/seh@1010314`
+The federated showcase is pinned and verified against `modelharness/seh@e20e723`
 (Python `3.13`, `capellambse == 0.8.1`), which includes Milestone 1 (`INT-01..INT-03`),
 Milestone 2 (`SYS-11..SYS-13`), R1–R7 integrity gates, per-mode multi-node capacity evaluation,
 and clean-room **KerML Phase A + B** (SI/ISQ dimensional algebra, `:>`/`:>>` inheritance,
@@ -43,6 +43,15 @@ The runner:
 4. Runs negative controls for missing DNN contribution (`indeterminate`, zero `violated_requirements`, `partial_result=True`) and incompatible boundary PCM item (`LegacyPcmStream` vs `AudioFrame`, triggering `FED-002` quarantine, stopping dependent calculations via `FB-001`, and failing `seh explore --strict` with exit code `1`).
 5. Publishes interactive offline Explorer HTML bundles (`explorer-baseline/index.html`, `explorer-slower/index.html`, `explorer-incompatible/index.html`) with an accessible `Federation` table view and a machine-readable `review-bundle.json` containing a direct baseline-vs-slower comparison, candidate ranking (excluding indeterminate/blocked candidates), and a `kerml_showcase` verification summary.
 6. Verifies **KerML Phase A + B** end-to-end: multi-file `.kerml` + `.sysml` resolution (`dsp_types.kerml`), subtype-aware `FED-002` (`AlignedAudioFrame :> AudioFrame` accepted with `subtype_match: true`), inherited parametric formula `mvdr_active_power = StagePowerMw(1.2 [V], 1.5 [mA]) = 1.8 [mW]`, in-model `calc` latency totals (`1.8 ms` DSP, `4.0 ms -> 6.5 ms` NPU) and `assert constraint` checks, plus deterministic `.kpar` archive mounting (`audio_dsp.kpar`) with loose-file parity and `verify_frozen_bundle` drift detection.
+7. Runs **Phase F constraint-aware variant trade studies, Pareto analysis, and 4 deterministic sensitivity sweeps** (`hearing-aid-trade-v2.json`, emitted as `trade-report.json` + `trade-report.md` and interactive **Trade study** tabs in all 3 Explorers):
+   - **Baseline (`8.0 ms` DNN):** 12 candidates evaluated, 3 global Pareto frontier configurations (`Essential / Base cell / Base RAM`, `Essential / Larger cell / Base RAM`, `Flex / Larger cell / Extra RAM`), and 4 bounded sweeps (`neural-dnn-duty-share` confirming the exact `50%` DNN share `16.0 h` boundary / `55%` first infeasible, `dnn-latency-margin` at `10.5 ms`, `battery-cell-energy`, and `dnn-scratch-sram`).
+   - **Slower NPU (`10.5 ms` DNN):** Scoped federated gating automatically disqualifies `Neural` and `Flex` (`Neural access` -> `no_feasible_option`) while preserving `Essential / Base cell / Base RAM` as the eligible `Affordability` winner.
+   - **Incompatible PCM (`FED-002`):** Quarantined boundary blocks all profiles (`no_feasible_option`) with zero eligible candidates.
+
+### Standalone Phase F CLI Replay
+```powershell
+seh variant-trade --project-root hearing-aid --records needs/hearing-aid.json --variants config/variants.json --budgets decisions/hearing-aid-budget-v2.json --trade-offs decisions/hearing-aid-trade-v2.json --output tmp-phase-f --json
+```
 
 ## Expected Quantitative Results (Synthetic Engineering Estimates)
 

@@ -10,8 +10,19 @@
       "cost": 65.0
     }
   },
-  "basis": "Illustrative 12-option parametric v2 trade study (3 products x 2 battery cells x 2 SRAM tiers) under a standardized 60% enhanced / 40% Everyday listening mix.",
+  "basis": "Illustrative 12-option parametric v2 trade study (3 products x 2 battery cells x 2 SRAM tiers) under a standardized 60% enhanced / 40% Everyday listening mix, with deterministic Phase F sensitivity sweeps.",
   "budget_digest": "8104dd915949ec89045232d114b716ca0f44a6adaa21040cc1a10fb4336c17f1",
+  "metric_requirements": {
+    "latency_ms": [
+      "REQ-TIME-01"
+    ],
+    "ram_kib": [
+      "REQ-RES-01"
+    ],
+    "runtime_h": [
+      "REQ-ENERGY-01"
+    ]
+  },
   "mode_mix": {
     "base_mode": "Everyday",
     "enhanced_pct": 60
@@ -116,6 +127,74 @@
       "source": "metric:runtime_h"
     }
   },
+  "sweeps": [
+    {
+      "base_mode": "Everyday",
+      "id": "neural-dnn-duty-share",
+      "kind": "mode_share",
+      "label": "Neural DNN duty share (64 mWh cell 16 h boundary)",
+      "mode": "DNN",
+      "products": [
+        "Neural"
+      ],
+      "profile": "Neural access",
+      "source": "Deterministic Phase F duty-share sweep (6 mW DNN, 2 mW Everyday; not a measured usage distribution)",
+      "start": 30,
+      "step": 5,
+      "stop": 70,
+      "unit": "%"
+    },
+    {
+      "field": "latency_ms",
+      "id": "dnn-latency-margin",
+      "kind": "mode_field",
+      "label": "DNN frame latency margin (10.0 ms REQ-TIME-01 deadline)",
+      "mode": "DNN",
+      "products": [
+        "Neural",
+        "Flex"
+      ],
+      "profile": "Neural access",
+      "source": "Deterministic latency deadline sweep",
+      "start": 8.0,
+      "step": 0.5,
+      "stop": 11.0,
+      "unit": "ms"
+    },
+    {
+      "field": "usable_mwh",
+      "id": "battery-cell-energy",
+      "kind": "product_field",
+      "label": "Usable battery energy (60% DNN runtime feasibility)",
+      "products": [
+        "Neural",
+        "Flex"
+      ],
+      "profile": "Neural access",
+      "source": "Deterministic usable battery energy sweep",
+      "start": 56,
+      "step": 8,
+      "stop": 96,
+      "unit": "mWh"
+    },
+    {
+      "field": "scratch_kib",
+      "id": "dnn-scratch-sram",
+      "kind": "mode_field",
+      "label": "DNN active scratch SRAM (768 vs 1024 KiB tier boundary)",
+      "mode": "DNN",
+      "products": [
+        "Neural",
+        "Flex"
+      ],
+      "profile": "Neural access",
+      "source": "Deterministic scratch memory sweep",
+      "start": 192,
+      "step": 32,
+      "stop": 352,
+      "unit": "KiB"
+    }
+  ],
   "upgrade_axes": [
     {
       "id": "energy",
