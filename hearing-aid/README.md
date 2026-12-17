@@ -52,14 +52,16 @@ Separating **Audio DSP** from **Neural Accelerator (NPU)** distinguishes install
 
 ---
 
-## 4. Product Variants & 12-Option Trade Study (`decisions/hearing-aid-trade-v2.json`)
+## 4. Product Variants, Pareto Frontier & 12-Option Trade Study (`decisions/hearing-aid-trade-v2.json`)
 
 | Profile | Top Ranked Candidate | Notes |
 | :--- | :--- | :--- |
-| **Affordability** | `Essential / Base cell / Base RAM` | Lowest cost, meets all limits (`23.53 h` runtime) |
-| **Long listening** | `Essential / Larger cell / Base RAM` | Maximizes runtime (`29.41 h`) |
+| **Affordability** | `Essential / Base cell / Base RAM` | Lowest cost, meets all limits (`23.53 h` runtime) — **Pareto frontier** |
+| **Long listening** | `Essential / Larger cell / Base RAM` | Maximizes runtime (`29.41 h`) — **Pareto frontier** |
 | **Neural access** *(requires `DNN`)* | `Neural / Larger cell / Base RAM` | Larger cell resolves base-cell `14.55 h < 16 h` runtime shortfall |
-| **Provider choice** | `Flex / Larger cell / Extra RAM` | Extra RAM resolves `864 > 768 KiB` dual-provider resident+scratch shortfall |
+| **Provider choice** | `Flex / Larger cell / Extra RAM` | Extra RAM resolves `864 > 768 KiB` dual-provider resident+scratch shortfall — **Pareto frontier** |
+
+Phase F (`seh variant-trade`) also evaluates 4 deterministic sensitivity sweeps (`neural-dnn-duty-share` confirming the exact `50%` DNN share `16.0 h` boundary, `dnn-latency-margin`, `battery-cell-energy`, and `dnn-scratch-sram`) and plots the interactive Pareto frontier with numeric axis ticks and active `Max`/`Min` limit filters in the Explorer **Trade study** tab.
 
 ---
 
@@ -88,9 +90,9 @@ python hearing-aid/scripts/run_demo.py
 
 ---
 
-## 6. Opt-In Federated Capella + SysML v2 Subsystems (`docs/11-federated-subsystems.md`)
+## 6. Opt-In Federated Capella + SysML v2 / KerML Subsystems (`docs/11-federated-subsystems.md`)
 
-Mount the versioned SysML v2 Audio DSP and Neural NPU subsystems into a fresh isolated copy (keeping the Capella reference model untouched) to reproduce the 6-case latency fault-injection, `FED-002` boundary-contract quarantine, variant impact, and recovery loop:
+Mount the versioned SysML v2 / KerML Audio DSP (including `.kpar` archive parity and `AlignedAudioFrame :> AudioFrame` subtype matching) and Neural NPU subsystems into a fresh isolated copy (keeping the Capella reference model untouched) to reproduce the 6-case latency fault-injection, `FED-002` boundary-contract quarantine, variant impact, Phase F federated trade-study gating & sensitivity sweeps, and recovery loop:
 
 ```powershell
 python hearing-aid/federation/scripts/run_federated_demo.py --output tmp-federated-demo

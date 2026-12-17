@@ -50,7 +50,7 @@ A concise, industrial-style digital hearing aid platform demonstrating the full 
 
 ## 5-Minute Guided Tour
 
-Requires **Python 3.13**. No Eclipse Capella installation is needed to run the entire walkthrough and explore every view (`requirements.txt` installs the pinned, tested `modelharness/seh@8da201a` core release along with `pytest` and `ruff`).
+Requires **Python 3.13**. No Eclipse Capella installation is needed to run the entire walkthrough and explore every view (`requirements.txt` installs the pinned, tested `modelharness/seh@c5af680` core release along with `pytest` and `ruff`).
 
 **Windows PowerShell**
 ```powershell
@@ -70,7 +70,17 @@ Open the printed `index.html` (or visit **[https://modelharness.github.io/seh-ex
 1. **Capabilities, Scenarios & State machines:** Inspect 7 Capabilities across OA/SA/LA/PA, 6 native functional scenarios (`SC-01..SC-06`), and the 7-mode operating & fault-recovery state machine.
 2. **Diff:** Inspect `reference → cr001-alt-c` (`+2` added functions, `+4` added relations, `0` removed).
 3. **Co-design:** Inspect the 4-node hardware architecture (`Front-End ASIC`, `Audio DSP`, `Neural Accelerator NPU`, `Receiver Power Stage`), 3 buses (`I2S`, `NPU Interconnect`, `Class-D`), and real-time latency chains.
-4. **Variants, Budgets & Trade study:** Compare `Essential`, `Neural`, and `Flex` across 12 battery/SRAM combinations and drag stakeholder weight sliders.
+4. **Variants, Budgets & Trade study:** Compare `Essential`, `Neural`, and `Flex` across 12 battery/SRAM combinations, drag stakeholder weight sliders, inspect the **Pareto frontier** (3 non-dominated designs), and explore 4 deterministic sensitivity sweeps (`seh variant-trade`).
 5. **Verification:** See 8/13 software criteria formally verified (`passed`) alongside 5/13 acoustic/hardware lab criteria explicitly remaining `not_run`.
 
-See [hearing-aid/README.md](hearing-aid/README.md) for the full 30-minute engineering walkthrough and CLI commands.
+---
+
+## Federated Capella + SysML v2 & Phase F Showcase
+
+Run the opt-in cross-model demonstration that mounts versioned **SysML v2 / KerML** Audio DSP (`.kerml` + `.sysml` + `.kpar`) and Neural NPU subsystems onto the Capella physical nodes, injects timing and PCM boundary faults through audited `run-workflow` runs, and evaluates the Phase F Pareto frontier and 4 deterministic sensitivity sweeps across all 3 states (`baseline`, `slower-6p5ms`, `incompatible-pcm`):
+
+```powershell
+.\.venv\Scripts\python.exe hearing-aid/federation/scripts/run_federated_demo.py --output tmp-federated-demo
+```
+
+See [hearing-aid/README.md](hearing-aid/README.md) for the full 30-minute engineering walkthrough and [hearing-aid/docs/11-federated-subsystems.md](hearing-aid/docs/11-federated-subsystems.md) for the federated SysML v2 / KerML & Phase F details.
